@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.55",
-   "versionCode": 300055,
-   "size": 5115127,
-   "sha256": "18b6587fe1aced995ca252fa1c0a5a136617adb2614d234d42c9ffb741517372",
-   "notes": "3.0.55 测试版更新说明\n\n\n\n- 修复更新下载前台服务崩溃（ForegroundServiceDidNotStartInTime）：服务一创建就立即进入前台，取消下载/异常路径也先进入前台再停止，不再被系统判定超时杀进程。",
-   "url": "/apk/KLMusic-3.0.55-beta.apk",
-   "publishedAt": 1797679664
+   "versionName": "3.0.56",
+   "versionCode": 300056,
+   "size": 5123319,
+   "sha256": "bf92617e45d9cd5802926ca03bba1ce76ea5d39e724de051c11cb254737ba190",
+   "notes": "3.0.56 测试版更新说明\n\n\n\n- 更新下载多镜像多线程：12 条线路并行测速选线（主服/备用镜像/加速线），国内线路加权优先，慢线自动降权、挂线自动切换不断联，断点续传保留；覆盖更新整包、差分包与逐字模型包。",
+   "url": "/apk/KLMusic-3.0.56-beta.apk",
+   "publishedAt": 1797784446
   },
   "rescue": {
    "channel": "rescue",
@@ -34,11 +34,11 @@
   },
   "desktop": {
    "channel": "desktop",
-   "versionName": "1.0.20",
-   "size": 85035059,
-   "sha256": "ec1d09924e44f1ae89971535eefd176c86672a5953da84ab395d6f4ab03d3efc",
-   "url": "/apk/KLMusic-Desktop-1.0.20.zip",
-   "publishedAt": 1797783737
+   "versionName": "1.0.21",
+   "size": 85286691,
+   "sha256": "47560324e1c429f4cb0ce543e1e7ec12c0bea90ab528ccd6a2f7ce72eb3acb9b",
+   "url": "/apk/KLMusic-Desktop-1.0.21.zip",
+   "publishedAt": 1797784932
   },
   "winlator": {
    "channel": "winlator",
@@ -47,14 +47,6 @@
    "sha256": "3948334a1f0bc54c7731db29e0073d879308338d203a034b8a26ffcaa0e8423f",
    "url": "/apk/KLMusic-Winlator-1.0.19.zip",
    "publishedAt": 1797782817
-  },
-  "rescueApp": {
-   "channel": "rescueApp",
-   "versionName": "1.2",
-   "size": 16883,
-   "sha256": "6e748d42ee616d1a2ae256adbf9348aa2970a1228f16b83a94b71677b8216aee",
-   "url": "/apk/rescue-app.apk",
-   "publishedAt": 1797419859
   }
  }
 }
