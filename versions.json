@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.62",
-   "versionCode": 300062,
-   "size": 5135607,
-   "sha256": "696e4666c73927c000f108831374c0c9acb701470379b0c6e5818983a113da56",
-   "notes": "3.0.62 测试版更新说明\n\n- 聊天链接直达：聊天里点官网链接（chinakl.qzz.io、chinakl.github.io）和作者 GitHub 主页/仓库（github.com/ChinaKL 开头）不再弹「未知网页」警告，直接在浏览器打开。\n- 其他链接不变：非官网、非作者 GitHub 的链接仍先弹整页警告，显示完整链接，确认后才前往；仿冒域名（如 github.com.evil.com、chinakl.qzz.io.evil.com）和用 @ 混淆真实去向的链接不会被当成官网，照样警告。",
-   "url": "/apk/KLMusic-3.0.62-beta.apk",
-   "publishedAt": 1797799989
+   "versionName": "3.0.64",
+   "versionCode": 300064,
+   "size": 5151991,
+   "sha256": "bb247ab96c1ed7669639cf15322c172e0437d2412f657d76bb1dd8d2c18dbc93",
+   "notes": "3.0.64 测试版更新说明\n\n- 分享深链：在浏览器打开歌曲分享页，点「在 KL音乐 打开」会直接打开 KL音乐并播放这首歌（冷启动和已打开应用都支持）；没登录会先提示登录。\n- 分享功能其余不变：聊天室点分享歌曲直接播放，系统分享可发 QQ、微信。",
+   "url": "/apk/KLMusic-3.0.64-beta.apk",
+   "publishedAt": 1797800844
   },
   "rescue": {
    "channel": "rescue",
