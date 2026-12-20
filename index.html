@@ -73,7 +73,6 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
   <footer class="author">
     <div class="name">ChinaKL</div>
     <div>作者个人介绍</div>
-    <div>机17班T · 抖音 ChinaKL</div>
     <div>联系作者 QQ：490669990</div>
     <a class="qqbtn" href="mqqapi://card/show_pslcard?src_type=internal&amp;version=1&amp;uin=490669990&amp;card_type=person&amp;source=qrcode">打开 QQ 名片联系作者</a>
     <p class="small">KL Music 下载官网 · 版本信息由服务器实时下发</p>
@@ -93,7 +92,7 @@ const ENDPOINTS=[
 const MAIN="https://klmusic.go.altare.global";
 const MIRRORS=[["Bot","https://4cv4fnuc28.apps.bot-hosting.cloud"],["Railway","https://klmusic.up.railway.app"],["Fade","https://chinakl-node.fadehost.app"],["Uppcoder","https://no85z549-express-chinakl-node.apps-5.websson.cloud"],["InstaBox","https://3000-agrizlrkx3roqjg6zrdeqgpvem.instabox.tech"]];
 function timeoutSignal(ms){const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
-function fmtSize(n){if(!n)return"";return (n/1048576).toFixed(2)+" MB"}
+function fmtSize(n){if(!n)return"";return n>=1048576?(n/1048576).toFixed(2)+" MB":Math.round(n/1024)+" KB"}
 function fmtDate(s){if(!s)return"";const d=new Date(s*1000);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function absUrl(u){if(!u)return"";return u.startsWith("http")?u:MAIN+u}
 function render(ch,data){
@@ -104,13 +103,92 @@ function render(ch,data){
   if(data.url){btn.href=absUrl(data.url);btn.onclick=e=>{e.preventDefault();multiDownload(data,btn)}}
 }
 
+
+// 文件大小下限 sanity check：电脑包正常上百 MB，22 字节之类的一律是错误页
+function minSizeFor(fn){
+  if(/Desktop|Winlator/.test(fn))return 10*1048576;
+  if(/\.apk$/i.test(fn))return 10240;
+  return 1024;
+}
+function rangeTotal(h){const m=/\/(\d+)\s*$/.exec(h||"");return m?+m[1]:0}
+function checkMagic(first,fn){
+  if(/\.(zip|apk)$/i.test(fn)){
+    if(!first||first.length<2||first[0]!==0x50||first[1]!==0x4B)throw new Error("文件头不是 ZIP/APK，线路返回了错误内容");
+  }
+}
+function saveBlob(parts,fn){
+  const blob=new Blob(parts,{type:"application/octet-stream"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=fn;document.body.appendChild(a);a.click();a.remove();
+  return blob;
+}
+// 大小未知（版本接口拉不到、走 latest 别名兜底）时绝不走多线程：
+// 先逐线 HEAD 探活，只认 200 且大小达下限的线路（404 错误页的
+// Content-Length 曾被误当文件大小，下出 22 字节空包还报完成）；
+// 多线大小须一致才下，单连接下完校验字节数+文件头才保存，
+// 对不上直接报错，绝不假完成。
+async function singleDownloadUnknown(fn,btn,orig){
+  btn.textContent="正在确认文件大小…";
+  const cand=[["主服",MAIN]].concat(MIRRORS);
+  const probes=await Promise.all(cand.map(async c=>{
+    try{
+      const r=await fetch(c[1]+"/apk/"+fn,{method:"HEAD",cache:"no-store",signal:timeoutSignal(4000)});
+      const len=+r.headers.get("content-length")||0;
+      if(r.ok&&len>=minSizeFor(fn))return{label:c[0],base:c[1],size:len};
+    }catch(e){}
+    return null;
+  })).then(a=>a.filter(Boolean));
+  if(!probes.length)throw new Error("各线路都没有这个文件，请稍后刷新重试");
+  const counts={};probes.forEach(x=>counts[x.size]=(counts[x.size]||0)+1);
+  const sizes=Object.keys(counts).map(Number).sort((a,b)=>counts[b]-counts[a]);
+  if(sizes.length>1&&counts[sizes[0]]===counts[sizes[1]])throw new Error("各线路文件大小不一致，请稍后刷新重试");
+  const size=sizes[0], lines=probes.filter(x=>x.size===size);
+  let lastErr=null;
+  for(let li=0;li<Math.min(lines.length,2);li++){
+    const line=lines[li];
+    try{
+      btn.textContent="单线路下载中（已确认 "+fmtSize(size)+" · "+line.label+"）…";
+      const r=await fetch(line.base+"/apk/"+fn,{cache:"no-store"});
+      if(!r.ok)throw new Error(line.label+" 返回 "+r.status);
+      const parts=[];let got=0;const t0=Date.now();
+      if(r.body&&r.body.getReader){
+        const reader=r.body.getReader();
+        for(;;){
+          const step=await reader.read();
+          if(step.done)break;
+          parts.push(step.value);got+=step.value.byteLength;
+          if(got>size)throw new Error("下载字节数超过确认大小");
+          const mbps=(got/1048576/Math.max(0.1,(Date.now()-t0)/1000)).toFixed(1);
+          btn.textContent="单线路下载中 "+Math.round(got/size*100)+"% · "+mbps+" MB/s（"+line.label+"）";
+        }
+      }else{
+        const buf=new Uint8Array(await r.arrayBuffer());
+        parts.push(buf);got=buf.byteLength;
+      }
+      if(got!==size)throw new Error("下载不完整（"+got+"/"+size+" 字节）");
+      checkMagic(parts[0],fn);
+      const blob=saveBlob(parts,fn);
+      if(blob.size!==size)throw new Error("保存文件大小校验不一致");
+      btn.textContent="下载完成 ✓（已校验 "+fmtSize(size)+"）"+orig;
+      return;
+    }catch(e){lastErr=e}
+  }
+  throw lastErr||new Error("下载失败");
+}
+
 // 本机多线程分片下载：4 并发跨镜像拉 Range 分片，单镜像同时只占 1 个
 // worker、主服最多 1 个，保护服务器；分片失败自动换线路重试。
 async function multiDownload(data, btn){
-  const fn=data.url.split("/").pop(); let size=data.size;
-  if(!size){ try{const hr=await fetch(MAIN+"/apk/"+fn,{method:"HEAD"});size=+hr.headers.get("content-length")||0}catch(e){} }
-  if(!size){location.href=absUrl(data.url);return}
+  const fn=data.url.split("/").pop(); const size=data.size||0;
   const orig=btn.textContent; btn.style.pointerEvents="none";
+  if(!size){
+    // 大小未知不走多线程，单连接确认大小、校验后才保存
+    try{await singleDownloadUnknown(fn,btn,orig)}
+    catch(e){btn.textContent="下载失败（"+e.message+"），再点一次重试"}
+    finally{btn.style.pointerEvents=""}
+    return;
+  }
+  if(size<minSizeFor(fn)){btn.textContent="下载失败（版本大小异常 "+size+" 字节），请刷新重试";btn.style.pointerEvents="";return}
   // 自动选线：点击后逐线后台 fetch 目标文件前 1MB 分片测速（fetch 读入
   // 内存，不触发浏览器下载器），同时拉 /load 看 CPU/内存负载；速度快、
   // 负载不高的排前面。逐线测避免并行抢带宽测不准；单线最多测 3.5 秒，
@@ -134,7 +212,7 @@ async function multiDownload(data, btn){
       const ctl=new AbortController();
       const timer=setTimeout(()=>ctl.abort(),3500);
       const r=await fetch(base+"/apk/"+fn,{headers:{Range:"bytes=0-"+(TEST-1)},signal:ctl.signal,cache:"no-store"});
-      if(r.status!==206||!r.body){clearTimeout(timer);continue}
+      if(r.status!==206||!r.body||rangeTotal(r.headers.get("content-range"))!==size){clearTimeout(timer);continue}
       const reader=r.body.getReader();
       while(got<TEST){
         const {done,value}=await reader.read();
@@ -174,6 +252,8 @@ async function multiDownload(data, btn){
       try{
         const r=await fetch(base+"/apk/"+fn,{headers:{Range:"bytes="+start+"-"+end}});
         if(r.status!==206) throw new Error("status "+r.status);
+        const cr=r.headers.get("content-range");
+        if(cr&&cr.replace(/\s/g,"")!=="bytes"+start+"-"+end+"/"+size) throw new Error("content-range 不一致 "+cr);
         const buf=await r.arrayBuffer();
         if(buf.byteLength!==end-start+1) throw new Error("short chunk");
         return buf;
@@ -194,16 +274,18 @@ async function multiDownload(data, btn){
   }
   try{
     await Promise.all(Array.from({length:12},worker));
+    if(done!==n||got!==size) throw new Error("下载不完整（"+got+"/"+size+" 字节）");
+    checkMagic(new Uint8Array(parts[0]),fn);
     const blob=new Blob(parts,{type:"application/octet-stream"});
+    if(blob.size!==size) throw new Error("文件大小校验不一致（"+blob.size+"/"+size+" 字节）");
     if(data.sha256&&crypto.subtle){
       btn.textContent="校验 SHA-256…";
       const h=await crypto.subtle.digest("SHA-256",await blob.arrayBuffer());
       const hex=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");
       if(hex!==data.sha256) throw new Error("SHA-256 校验不一致，请换线路重下");
     }
-    const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-    a.download=fn;document.body.appendChild(a);a.click();a.remove();
-    btn.textContent="下载完成 ✓ "+orig;
+    saveBlob(parts,fn);
+    btn.textContent="下载完成 ✓（已校验 "+fmtSize(size)+"）"+orig;
   }catch(e){
     btn.textContent="下载失败（"+e.message+"），再点一次自动换线重试";
   }finally{btn.style.pointerEvents=""}
@@ -214,11 +296,12 @@ async function load(){
   const tries=ENDPOINTS.map(url=>fetch(url,{cache:"no-store",signal:timeoutSignal(4000)})
     .then(async r=>{if(!r.ok)throw 0;const j=await r.json();if(!j.ok||!j.versions||!j.versions.desktop)throw 0;return{url,j}}));
   try{
-    const {url,j}=await Promise.any(tries);
+    const {url,j}=await new Promise((resolve,reject)=>{let left=tries.length;if(!left)reject(new Error("no endpoint"));tries.forEach(t=>t.then(resolve,()=>{if(--left===0)reject(new Error("all endpoints failed"))}))});
       ["stable","beta","rescueApp","desktop","winlator"].forEach(ch=>render(ch,j.versions[ch]));const d=j.versions.desktop,w=j.versions.winlator;if(d)document.getElementById("desktop-btn").textContent="直接下载电脑测试版 v"+d.versionName+"（x64 · "+fmtSize(d.size)+"）";if(w){document.getElementById("winlator-btn").textContent="下载 Winlator 专用版 v"+w.versionName+"（x64 · "+fmtSize(w.size)+"）";document.getElementById("winlator-meta").textContent="Winlator 专用版 v"+w.versionName+" · "+[fmtSize(w.size),fmtDate(w.publishedAt),w.sha256?("SHA-256 "+w.sha256.slice(0,12)+"…"):""].filter(Boolean).join(" · ")}if(d)document.getElementById("desktop-meta").innerHTML=[fmtSize(d.size),fmtDate(d.publishedAt),d.sha256?("SHA-256 "+d.sha256.slice(0,12)+"…"):""].filter(Boolean).join(" · ")+"<br>Windows 10 x64（64位）免安装压缩包，解压后运行 KLMusic.exe · 直接点击下载，支持断点续传。未做代码签名，Windows 若提示「未知发布者」，点「更多信息 → 仍要运行」。";
       const notes=(j.versions.stable&&j.versions.stable.notes)||(j.versions.beta&&j.versions.beta.notes)||"";
       if(notes)document.getElementById("notes").textContent=notes;
-      document.getElementById("status").textContent="已实时更新 · 来源："+(j.source||new URL(url).hostname);
+      let src=j.source||"";if(!src){try{src=new URL(url,location.href).hostname}catch(e){src="官网同源"}}
+      document.getElementById("status").textContent="已实时更新 · 来源："+src;
       return;
   }catch(e){}
   document.getElementById("status").textContent="版本接口暂时拉不到，下载按钮指向服务器最新版";
