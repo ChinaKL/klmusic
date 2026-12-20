@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.57",
-   "versionCode": 300057,
-   "size": 5123319,
-   "sha256": "58d4933d571ab27e7b7c33d3d8dba25f299a59f5ff20adb5f6d08811787b0f16",
-   "notes": "3.0.57 测试版更新说明\n\n\n\n- 修复更新下载前台服务崩溃（ForegroundServiceDidNotStartInTimeException）：下载服务先以极简通知立即进前台，再升级为进度通知；取消/关闭弹窗与服务启动竞态不再崩；断联清理不再卡主线程。",
-   "url": "/apk/KLMusic-3.0.57-beta.apk",
-   "publishedAt": 1797786340
+   "versionName": "3.0.58",
+   "versionCode": 300058,
+   "size": 5131511,
+   "sha256": "3ebc3a24112a7f091f6910a4d6667bd28d6054e485520bbd8bbae3d03172c869",
+   "notes": "3.0.58 测试版更新说明\n\n- 设置关于组新增「开源仓库」行，单击用浏览器打开 GitHub 仓库。\n- 更新检查双通道：测试通道同时看正式版，正式版反超测试版也能收到更新通知；切换通道清空旧更新信息与通知，通知记录分通道。\n- 选择备份歌单：点「备份歌单到云端」先勾选（最多 3 个普通歌单，我喜欢不占名额），未勾选的从云端删除、本地保留；自动同步同样按选择走。\n- 已下载歌曲本地播放：点已下载歌直接播本地文件，不走在线解析，断网也能播；文件损坏自动回在线。\n- 聊天链接改名「网页链接」，点击仍弹完整链接警告页。",
+   "url": "/apk/KLMusic-3.0.58-beta.apk",
+   "publishedAt": 1797795480
   },
   "rescue": {
    "channel": "rescue",
