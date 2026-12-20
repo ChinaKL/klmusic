@@ -34,19 +34,19 @@
   },
   "desktop": {
    "channel": "desktop",
-   "versionName": "1.0.16",
-   "size": 85279834,
-   "sha256": "b87f43de3fdf08988c6656a335defddbdde1dae62d87ff5eee3b708281f8e232",
-   "url": "/apk/KLMusic-Desktop-1.0.16.zip",
-   "publishedAt": 1797780768
+   "versionName": "1.0.17",
+   "size": 85280868,
+   "sha256": "79959d3638dea14e7b60db2310d363e0f8f46b3f451e3bf3b0bae33adc4c0fa8",
+   "url": "/apk/KLMusic-Desktop-1.0.17.zip",
+   "publishedAt": 1797781719
   },
   "winlator": {
    "channel": "winlator",
-   "versionName": "1.0.16",
-   "size": 88229120,
-   "sha256": "77a1a01bdf4af3a8e11f4e8b679b54dcd3df8a986e12132a0a8e8de0b64384a6",
-   "url": "/apk/KLMusic-Winlator-1.0.16.zip",
-   "publishedAt": 1797780823
+   "versionName": "1.0.17",
+   "size": 88230123,
+   "sha256": "bd3ab96f29ba60ef4edc1ad4bb59fc35f14d0dd0ce16d23fad092baa549270eb",
+   "url": "/apk/KLMusic-Winlator-1.0.17.zip",
+   "publishedAt": 1797781720
   },
   "rescueApp": {
    "channel": "rescueApp",
