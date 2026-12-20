@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>KLMusic</AssemblyName>
+    <RootNamespace>KLMusic.Desktop</RootNamespace>
+    <Version>1.0.21</Version>
+    <FileVersion>1.0.21.0</FileVersion>
+    <Product>KL Music</Product>
+    <Company>KL Music</Company>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>klmusic.ico</ApplicationIcon>
+  </PropertyGroup>
+  <!-- Winlator/Box64: 兼容参数写进 runtimeconfig，双击 exe（不经 bat）也生效 -->
+  <ItemGroup Condition="$([System.String]::Copy('$(DefineConstants)').Contains('WINLATOR'))">
+    <RuntimeHostConfigurationOption Include="System.Runtime.TieredCompilation" Value="false" />
+    <RuntimeHostConfigurationOption Include="System.Runtime.TieredPGO" Value="false" />
+    <RuntimeHostConfigurationOption Include="System.GC.Concurrent" Value="false" />
+  </ItemGroup>
+  <ItemGroup Condition="$([System.String]::Copy('$(DefineConstants)').Contains('WINLATOR'))">
+    <AvaloniaResource Include="Assets/Fonts/NotoSansSC-subset.otf" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/klmusic.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+    <RuntimeHostConfigurationOption Include="System.GC.RetainVM" Value="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.0" />
+    <PackageReference Include="LibVLCSharp" Version="3.9.4" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.21" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+1 ICON "klmusic.ico"
+1 VERSIONINFO
+FILEVERSION 1,0,21,0
+PRODUCTVERSION 1,0,21,0
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "080404b0"
+  BEGIN
+   VALUE "ProductName", "KL Music"
+   VALUE "FileDescription", "KL Music 电脑版安装程序（在线下载）"
+   VALUE "FileVersion", "1.0.21.0"
+   VALUE "CompanyName", "KL Music"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x804, 1200
+ END
+END

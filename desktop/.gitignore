@@ -1,0 +1,13 @@
+bin/
+obj/
+publish*/
+pkg*/
+*.exe
+*.zip
+*.log
+*.user
+.vs/
+AppKey.local.cs
+*.pass
+*.jks
+*.keystore
