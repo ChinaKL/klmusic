@@ -24,7 +24,7 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
 .author .name{font-size:26px;font-weight:800;color:#fff}
 .author a{color:#9fd8ff;text-decoration:none}
 .qqbtn{display:inline-block;margin-top:12px;padding:11px 18px;border-radius:999px;background:#1b2b4a;border:1px solid #2c4470;color:#fff!important;font-weight:700}
-.small{font-size:13px;color:#7f92b5}.mirrors{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mirrors a{flex:1;text-align:center;padding:9px 6px;border-radius:999px;background:#16263f;border:1px solid #2c4470;color:#9fd8ff;text-decoration:none;font-size:13px;font-weight:700}
+.small{font-size:13px;color:#7f92b5}
 </style>
 </head>
 <body>
@@ -41,19 +41,19 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
       <div class="tag">推荐 · 稳定</div><h2>正式版</h2>
       <div class="ver" id="stable-ver">获取中…</div>
       <div class="meta" id="stable-meta">版本信息实时拉取，不写死。</div>
-      <a class="btn" id="stable-btn" href="https://klmusic.go.altare.global/download?channel=stable">下载正式版</a><div class="mirrors" id="stable-mirrors"></div>
+      <a class="btn" id="stable-btn" href="https://klmusic.go.altare.global/download?channel=stable">下载正式版</a>
     </article>
     <article class="card">
       <div class="tag">最新功能 · 可能不稳定</div><h2>测试版</h2>
       <div class="ver" id="beta-ver">获取中…</div>
       <div class="meta" id="beta-meta">版本信息实时拉取，不写死。</div>
-      <a class="btn secondary" id="beta-btn" href="https://klmusic.go.altare.global/download?channel=beta">下载测试版</a><div class="mirrors" id="beta-mirrors"></div>
+      <a class="btn secondary" id="beta-btn" href="https://klmusic.go.altare.global/download?channel=beta">下载测试版</a>
     </article>
     <article class="card">
       <div class="tag">崩溃应急</div><h2>KL急救箱</h2>
       <div class="ver" id="rescueApp-ver">获取中…</div>
       <div class="meta" id="rescueApp-meta">独立急救工具，主程序打不开时用它回退修复。版本实时拉取。</div>
-      <a class="btn secondary" id="rescueApp-btn" href="https://klmusic.go.altare.global/apk/rescue-app.apk">下载急救箱</a><div class="mirrors" id="rescueApp-mirrors"></div>
+      <a class="btn secondary" id="rescueApp-btn" href="https://klmusic.go.altare.global/apk/rescue-app.apk">下载急救箱</a>
     </article>
   </section>
 
@@ -61,7 +61,7 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
     <h2>电脑版（Windows · x64）</h2>
     <div class="grid" style="margin-top:0">
       <article class="card"><div class="tag">正式版</div><h2>电脑正式版</h2><div class="ver">公测中</div><div class="meta">目前公测中，无正式版（x64）。</div><a class="btn secondary" aria-disabled="true" style="opacity:.55;pointer-events:none">暂无正式版下载</a></article>
-      <article class="card"><div class="tag">公测 · 测试版</div><h2>电脑测试版</h2><div class="ver" id="desktop-ver">获取中…</div><div class="meta" id="desktop-meta">版本实时拉取，不写死。</div><a class="btn" id="desktop-btn" href="#" download>直接下载电脑测试版（x64）</a><div class="mirrors" id="desktop-mirrors"></div><div class="meta" id="winlator-meta" style="margin-top:14px;min-height:0">Winlator 专用版获取中…</div><a class="btn secondary" id="winlator-btn" href="#" download>下载 Winlator 专用版（x64）</a><div class="mirrors" id="winlator-mirrors"></div></article>
+      <article class="card"><div class="tag">公测 · 测试版</div><h2>电脑测试版</h2><div class="ver" id="desktop-ver">获取中…</div><div class="meta" id="desktop-meta">版本实时拉取，不写死。</div><a class="btn" id="desktop-btn" href="#" download>直接下载电脑测试版（x64）</a><div class="meta" id="winlator-meta" style="margin-top:14px;min-height:0">Winlator 专用版获取中…</div><a class="btn secondary" id="winlator-btn" href="#" download>下载 Winlator 专用版（x64）</a></article>
     </div>
   </section>
 
@@ -98,40 +98,74 @@ function render(ch,data){
   const ver=document.getElementById(ch+"-ver"),meta=document.getElementById(ch+"-meta"),btn=document.getElementById(ch+"-btn");
   ver.textContent=data.versionName?("v"+data.versionName):"最新版";
   meta.textContent=[fmtSize(data.size),fmtDate(data.publishedAt),data.sha256?("SHA-256 "+data.sha256.slice(0,12)+"…"):""].filter(Boolean).join(" · ")||"点击下载最新版";
-  if(data.url){btn.href=absUrl(data.url);btn.onclick=e=>{e.preventDefault();multiDownload(data,btn)};
-    const box=document.getElementById(ch+"-mirrors");
-    if(box){box.innerHTML="";const fn=data.url.split("/").pop();
-      MIRRORS.forEach(([label,base])=>{const a=document.createElement("a");
-        a.href=base+"/apk/"+fn;a.textContent=label;a.download="";box.appendChild(a)})}}
+  if(data.url){btn.href=absUrl(data.url);btn.onclick=e=>{e.preventDefault();multiDownload(data,btn)}}
 }
 
 // 本机多线程分片下载：4 并发跨镜像拉 Range 分片，单镜像同时只占 1 个
 // worker、主服最多 1 个，保护服务器；分片失败自动换线路重试。
 async function multiDownload(data, btn){
   const fn=data.url.split("/").pop(), size=data.size;
-  if(!size||size<1048576){location.href=absUrl(data.url);return}
+  if(!size){location.href=absUrl(data.url);return}
   const orig=btn.textContent; btn.style.pointerEvents="none";
-  btn.textContent="测速选线路…";
-  // 先探活：只保留真能206的线路（旧版把404镜像也排进轮转，每片白等重试，
-  // 是网页100k/s主因之一）；软件内快是直连主服多线程+差分，网页复用直连分片。
-  const cand=[MAIN,...MIRRORS.map(m=>m[1])];
-  const bases=[];
-  await Promise.all(cand.map(async b=>{
-    try{const r=await fetch(b+"/apk/"+fn,{headers:{Range:"bytes=0-0"}});
-      if(r.status===206){await r.arrayBuffer();bases.push(b)}}catch(e){}
-  }));
-  if(!bases.length){btn.textContent="线路都拉不到，点下方单线路直链";btn.style.pointerEvents="";return}
+  // 自动选线：点击后逐线后台 fetch 目标文件前 1MB 分片测速（fetch 读入
+  // 内存，不触发浏览器下载器），同时拉 /load 看 CPU/内存负载；速度快、
+  // 负载不高的排前面。逐线测避免并行抢带宽测不准；单线最多测 3.5 秒，
+  // 慢线超时截断按已收字节估速，不等它下完 1MB。
+  const cand=[["主服",MAIN],...MIRRORS.map(m=>[m[0].replace(/^线路\d+·/,""),m[1]])];
+  const TEST=1048576, scored=[];
+  for(let ci=0;ci<cand.length;ci++){
+    const [label,base]=cand[ci];
+    btn.textContent="自动测速选线路 "+(ci+1)+"/"+cand.length+"…";
+    let cpu=null,rssRatio=null;
+    try{
+      const lr=await fetch(base+"/load",{cache:"no-store",signal:AbortSignal.timeout(2500)});
+      if(lr.ok){const lj=await lr.json();
+        if(typeof lj.cpuPercent==="number")cpu=lj.cpuPercent;
+        const lim=lj.watchdog&&lj.watchdog.rssLimitMB;
+        if(lj.rssMB&&lim)rssRatio=lj.rssMB/lim;}
+    }catch(e){/* 主服无 /load 或守卫拦截：负载未知，按中性处理 */}
+    if(cpu!==null&&cpu>=95)continue; // 负载爆了直接跳过，别再压它
+    let got=0; const t1=performance.now();
+    try{
+      const ctl=new AbortController();
+      const timer=setTimeout(()=>ctl.abort(),3500);
+      const r=await fetch(base+"/apk/"+fn,{headers:{Range:"bytes=0-"+(TEST-1)},signal:ctl.signal,cache:"no-store"});
+      if(r.status!==206||!r.body){clearTimeout(timer);continue}
+      const reader=r.body.getReader();
+      while(got<TEST){
+        const {done,value}=await reader.read();
+        if(done)break;
+        got+=value.byteLength;
+      }
+      clearTimeout(timer);
+      try{await reader.cancel()}catch(e){}
+    }catch(e){/* 超时截断：got>0 时仍可估速 */}
+    const sec=(performance.now()-t1)/1000;
+    if(got<65536||sec<=0)continue; // 几乎没数据：线路不可用
+    const mbps=got/1048576/sec;
+    // 打分：速度为主，CPU/内存负载高按比例扣分（未知负载不扣）
+    let score=mbps;
+    if(cpu!==null)score*=Math.max(0.15,1-cpu/130);
+    if(rssRatio!==null&&rssRatio>0.7)score*=Math.max(0.3,1-(rssRatio-0.7));
+    scored.push({label,base,mbps,cpu,score});
+  }
+  scored.sort((a,b)=>b.score-a.score);
+  const bases=scored.slice(0,3).map(x=>x.base); // 只用最快3线，慢线不拖队
+  if(!bases.length){btn.textContent="线路都拉不到，稍后再点重试";btn.style.pointerEvents="";return}
+  const best=scored[0];
+  btn.textContent="已选 "+best.label+"（测速 "+best.mbps.toFixed(1)+" MB/s"+(best.cpu!==null?" · CPU "+Math.round(best.cpu)+"%":"")+"），开始下载…";
   // 单连接被限速时靠并发叠加：12 worker、512KB小片（旧4并发2MB大片，
   // 一片慢全队等）；每线路最多4并发保护服务器。
   const CHUNK=512*1024, n=Math.ceil(size/CHUNK);
   const parts=new Array(n); let next=0, done=0, got=0; const t0=Date.now();
   const inflight=new Map(bases.map(b=>[b,0]));
+  const capOf=new Map(bases.map((b,i)=>[b,[6,4,2][i]||2]));
   async function fetchChunk(i){
     const start=i*CHUNK, end=Math.min(size-1,start+CHUNK-1);
     let lastErr;
     for(let a=0;a<6;a++){
-      const base=bases.slice().sort((x,y)=>inflight.get(x)-inflight.get(y))[0];
-      if(inflight.get(base)>=4){await new Promise(r=>setTimeout(r,80));continue}
+      const base=bases.slice().sort((x,y)=>(inflight.get(x)/capOf.get(x))-(inflight.get(y)/capOf.get(y)))[0];
+      if(inflight.get(base)>=capOf.get(base)){await new Promise(r=>setTimeout(r,80));continue}
       inflight.set(base,inflight.get(base)+1);
       try{
         const r=await fetch(base+"/apk/"+fn,{headers:{Range:"bytes="+start+"-"+end}});
@@ -167,7 +201,7 @@ async function multiDownload(data, btn){
     a.download=fn;document.body.appendChild(a);a.click();a.remove();
     btn.textContent="下载完成 ✓ "+orig;
   }catch(e){
-    btn.textContent="多线程失败（"+e.message+"），点下方单线路直链";
+    btn.textContent="下载失败（"+e.message+"），再点一次自动换线重试";
   }finally{btn.style.pointerEvents=""}
 }
 
@@ -185,7 +219,7 @@ async function load(){
       return;
     }catch(e){/* 试下一台 */}
   }
-  document.getElementById("status").textContent="版本接口暂时拉不到，下载按钮仍指向服务器最新版，多线路可换着试，支持断点续传";
+  document.getElementById("status").textContent="版本接口暂时拉不到，下载按钮仍指向服务器最新版";
   document.getElementById("notes").textContent="暂时拉不到更新说明，请稍后刷新。下载按钮会自动跳转到服务器当前最新版。";
   ["stable","beta","rescueApp","desktop"].forEach(ch=>{document.getElementById(ch+"-ver").textContent="暂无";document.getElementById(ch+"-meta").textContent="暂时拉不到版本信息，请稍后刷新。"});document.getElementById("winlator-meta").textContent="Winlator 专用版暂无信息";
 }
