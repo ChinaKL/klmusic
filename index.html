@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KL Music 下载官网</title>
-<meta name="description" content="KL Music 官方下载：正式版、测试版与 KL急救箱，版本信息实时更新。">
+<meta name="description" content="KL Music 官方下载：手机版 APK安装包（正式版、测试版、KL急救箱）与电脑版 EXE/ZIP 安装包，版本信息实时更新。">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#0b1220;color:#eef4ff}
 .wrap{max-width:980px;margin:0 auto;padding:28px 18px 40px}
@@ -25,6 +25,13 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
 .author a{color:#9fd8ff;text-decoration:none}
 .qqbtn{display:inline-block;margin-top:12px;padding:11px 18px;border-radius:999px;background:#1b2b4a;border:1px solid #2c4470;color:#fff!important;font-weight:700}
 .small{font-size:13px;color:#7f92b5}
+.badge{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#2f7bff,#19a7c2);color:#fff;font-size:12px;font-weight:800;letter-spacing:.5px}
+.badge.zip{background:#1b2b4a;border:1px solid #2c4470;color:#9fd8ff}
+.secttl{margin:30px 0 0;font-size:24px}
+.intro{margin-top:6px;background:#0f1930;border:1px solid #22355a;border-radius:22px;padding:22px}
+.intro h2{margin:0 0 10px}.intro p{margin:0;color:#c8d7f2;line-height:1.9;font-size:15px}
+.feat{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 18px;color:#a9bad6;font-size:14px;line-height:1.7}
+.feat li:before{content:"\25B8  ";color:#19c2a6;font-weight:800}
 </style>
 </head>
 <body>
@@ -33,57 +40,25 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
     <div class="logo">KL</div>
     <h1>KL Music</h1>
     <p class="sub">今天有好好吃饭吗？来听点音乐放松吧。</p>
-    <div class="status" id="status">正在实时获取最新版本…</div>
+    <div class="status" id="status">已显示最近版本信息（快照）· 正在实时更新…</div>
   </section>
 
-  <section class="grid">
-    <article class="card">
-      <div class="tag">推荐 · 稳定</div><h2>正式版</h2>
-      <div class="ver" id="stable-ver">获取中…</div>
-      <div class="meta" id="stable-meta">版本信息实时拉取，不写死。</div>
-      <a class="btn" id="stable-btn" href="https://klmusic.go.altare.global/apk/KLMusic-3.0.10.apk">下载正式版</a>
-    </article>
-    <article class="card">
-      <div class="tag">最新功能 · 可能不稳定</div><h2>测试版</h2>
-      <div class="ver" id="beta-ver">获取中…</div>
-      <div class="meta" id="beta-meta">版本信息实时拉取，不写死。</div>
-      <a class="btn secondary" id="beta-btn" href="https://klmusic.go.altare.global/apk/KLMusic-3.0.55-beta.apk">下载测试版</a>
-    </article>
-    <article class="card">
-      <div class="tag">崩溃应急</div><h2>KL急救箱</h2>
-      <div class="ver" id="rescueApp-ver">获取中…</div>
-      <div class="meta" id="rescueApp-meta">独立急救工具，主程序打不开时用它回退修复。版本实时拉取。</div>
-      <a class="btn secondary" id="rescueApp-btn" href="https://klmusic.go.altare.global/apk/rescue-app.apk">下载急救箱</a>
-    </article>
-  </section>
-
-  <section class="notes">
-    <h2>电脑版（Windows · x64）</h2>
-    <div class="grid" style="margin-top:0">
-      <article class="card"><div class="tag">正式版</div><h2>电脑正式版</h2><div class="ver">公测中</div><div class="meta">目前公测中，无正式版（x64）。</div><a class="btn secondary" aria-disabled="true" style="opacity:.55;pointer-events:none">暂无正式版下载</a></article>
-      <article class="card"><div class="tag">公测 · 测试版</div><h2>电脑测试版</h2><div class="ver" id="desktop-ver">获取中…</div><div class="meta" id="desktop-meta">版本实时拉取，不写死。</div><a class="btn" id="desktop-btn" href="https://klmusic.go.altare.global/apk/KLMusic-Desktop-1.0.10.zip">直接下载电脑测试版（x64）</a><div class="meta" id="winlator-meta" style="margin-top:14px;min-height:0">Winlator 专用版获取中…</div><a class="btn secondary" id="winlator-btn" href="https://klmusic.go.altare.global/apk/KLMusic-Winlator-1.0.10.zip">下载 Winlator 专用版（x64）</a></article>
-    </div>
+  <section class="intro">
+    <h2>软件简介</h2>
+    <p>KL Music 是一款音乐播放器：多音源搜索播放，只放完整版原唱；歌词多源投票选共识、每首偏移单独记忆；歌单云同步，公告与更新自动提醒、后台预下载。测试版先行体验逐字歌词对齐与聊天室（公开聊天、好友私聊），电脑版（Windows）公测中。崩溃不退桌面，可进应急后台并一键安装 KL急救箱。</p>
+    <ul class="feat">
+      <li>多音源搜索 · 完整版原唱</li>
+      <li>歌词投票共识 · 逐字对齐（测试版）</li>
+      <li>歌单云同步 · 收藏备份</li>
+      <li>聊天室（测试版）· 好友私聊</li>
+      <li>更新预下载 · 差分提速</li>
+      <li>手机 APK / 电脑 EXE·ZIP 双端</li>
+    </ul>
   </section>
 
   <section class="notes">
     <h2>更新说明</h2>
-    <pre id="notes">正在拉取最新更新说明…</pre>
-  </section>
-
-  <footer class="author">
-    <div class="name">ChinaKL</div>
-    <div>作者个人介绍</div>
-    <div>联系作者 QQ：490669990</div>
-    <a class="qqbtn" href="mqqapi://card/show_pslcard?src_type=internal&amp;version=1&amp;uin=490669990&amp;card_type=person&amp;source=qrcode">打开 QQ 名片联系作者</a>
-    <p class="small">KL Music 下载官网 · 版本信息由服务器实时下发</p>
-  </footer>
-</main>
-
-<script>
-/* 版本渲染独立 ES5 脚本：兼容 360 双核/旧 Chromium。
-   先渲染内嵌的最近版本快照保证必显，再用 XHR 拉同源 versions.json
-   与各镜像接口实时覆盖；全部失败也保留快照，绝不显示暂无。 */
-window.__KL_FALLBACK__=/*KL_FALLBACK_START*/{"ok":true,"source":"github-pages-static","versions":{"stable":{"channel":"stable","versionName":"3.0.10","versionCode":300010,"size":4865271,"sha256":"ab3010d265af31741cdb0a5f3881fc8bb0ae83a24ac9cbfafb08b95ff778b98f","notes":"KL音乐 3.0.10 正式版更新
+    <pre id="notes">KL音乐 3.0.10 正式版更新
 
 这是自 2.9.53 以来的一次大版本正式更新，汇总了测试通道验证过的功能：
 
@@ -98,11 +73,56 @@ window.__KL_FALLBACK__=/*KL_FALLBACK_START*/{"ok":true,"source":"github-pages-st
 - OPPO 流体云收藏按钮接入；随机播放按钮直接切换，三点菜单改为歌词设置。
 - 崩溃保护：崩溃不退桌面进应急后台，10 分钟崩两次下次先弹应急，崩溃日志写到 Download/KL音乐崩溃日志，可一键装 KL急救箱。
 - 公告页标题单行、按钮固定贴底，联系作者跳 QQ 名片。
-- 底层彻查 39 项隐患修复，三项静态审计全过。","url":"/apk/KLMusic-3.0.10.apk","publishedAt":1797565465},"beta":{"channel":"beta","versionName":"3.0.55","versionCode":300055,"size":5115127,"sha256":"18b6587fe1aced995ca252fa1c0a5a136617adb2614d234d42c9ffb741517372","notes":"3.0.55 测试版更新说明
+- 底层彻查 39 项隐患修复，三项静态审计全过。</pre>
+  </section>
+
+  <h2 class="secttl">手机版下载<span class="badge">APK安装包 · Android</span></h2>
+
+  <section class="grid">
+    <article class="card">
+      <div class="tag">推荐 · 稳定 · Android 手机</div><h2>正式版<span class="badge">APK安装包</span></h2>
+      <div class="ver" id="stable-ver">v3.0.10</div>
+      <div class="meta" id="stable-meta">4.64 MB · 2026-12-18 · SHA-256 ab3010d265af…</div>
+      <a class="btn" id="stable-btn" href="https://klmusic.go.altare.global/apk/KLMusic-3.0.10.apk">下载正式版 APK安装包</a>
+    </article>
+    <article class="card">
+      <div class="tag">最新功能 · 可能不稳定 · Android 手机</div><h2>测试版<span class="badge">APK安装包</span></h2>
+      <div class="ver" id="beta-ver">v3.0.55</div>
+      <div class="meta" id="beta-meta">4.88 MB · 2026-12-19 · SHA-256 18b6587fe1ac…</div>
+      <a class="btn secondary" id="beta-btn" href="https://klmusic.go.altare.global/apk/KLMusic-3.0.55-beta.apk">下载测试版 APK安装包</a>
+    </article>
+    <article class="card">
+      <div class="tag">崩溃应急 · Android 手机</div><h2>KL急救箱<span class="badge">APK安装包</span></h2>
+      <div class="ver" id="rescueApp-ver">v1.2</div>
+      <div class="meta" id="rescueApp-meta">16 KB · 2026-12-16 · SHA-256 6e748d42ee61…</div>
+      <a class="btn secondary" id="rescueApp-btn" href="https://klmusic.go.altare.global/apk/rescue-app.apk">下载急救箱 APK安装包</a>
+    </article>
+  </section>
+
+  <section class="notes">
+    <h2>电脑版（Windows · x64 · EXE/ZIP，非 APK）</h2>
+    <div class="grid" style="margin-top:0">
+      <article class="card"><div class="tag">正式版 · Windows 电脑</div><h2>电脑正式版<span class="badge zip">EXE安装包</span></h2><div class="ver">公测中</div><div class="meta">目前公测中，无正式版（x64）。</div><a class="btn secondary" aria-disabled="true" style="opacity:.55;pointer-events:none">暂无正式版 EXE安装包下载</a></article>
+      <article class="card"><div class="tag">公测 · 测试版 · Windows 电脑</div><h2>电脑测试版<span class="badge zip">EXE/ZIP</span></h2><div class="ver" id="desktop-ver">v1.0.14</div><div class="meta" id="desktop-meta">81.08 MB · 2026-12-20 · SHA-256 6feaf09de14b…<br>Windows 10 x64（64位）EXE 小安装包，运行后自动多镜像下载主程序，默认装 D 盘（无 D 找其他非 C 盘，单分区装 C 盘），桌面放快捷方式 · 直接点击下载，支持断点续传。未做代码签名，Windows 若提示「未知发布者」，点「更多信息 → 仍要运行」。</div><a class="btn" id="desktop-btn" href="https://klmusic.go.altare.global/apk/KLMusic-Setup-1.0.14.exe">下载电脑版小安装包 v1.0.14（EXE安装包 · x64 · 约380KB）</a><div class="meta" id="winlator-meta" style="margin-top:14px;min-height:0">Winlator 专用版 v1.0.14（ZIP压缩包） · 83.90 MB · 2026-12-20 · SHA-256 fbd6b65b6d07…</div><a class="btn secondary" id="winlator-btn" href="https://klmusic.go.altare.global/apk/KLMusic-Winlator-1.0.14.zip">下载 Winlator 专用版 v1.0.14（ZIP压缩包 · x64 · 83.90 MB）</a></article>
+    </div>
+  </section>
 
 
+  <footer class="author">
+    <div class="name">ChinaKL</div>
+    <div>作者个人介绍</div>
+    <div>联系作者 QQ：490669990</div>
+    <a class="qqbtn" href="mqqapi://card/show_pslcard?src_type=internal&amp;version=1&amp;uin=490669990&amp;card_type=person&amp;source=qrcode">打开 QQ 名片联系作者</a>
+    <p class="small">KL Music 下载官网 · 版本信息由服务器实时下发</p>
+  </footer>
+</main>
 
-- 修复更新下载前台服务崩溃（ForegroundServiceDidNotStartInTime）：服务一创建就立即进入前台，取消下载/异常路径也先进入前台再停止，不再被系统判定超时杀进程。","url":"/apk/KLMusic-3.0.55-beta.apk","publishedAt":1797679664},"rescue":{"channel":"rescue","versionName":"2.5.3-rescue","versionCode":21900,"size":4664422,"sha256":"2a5c0a0e14075612f5348f4d1c80643211e23dad75b2e057f2e672e5fc143275","notes":"急救包重打 code21900。","url":"/apk/rescue.apk","publishedAt":1797418702},"desktop":{"channel":"desktop","versionName":"1.0.11","size":132168563,"sha256":"259b7720b4f0737b2940731513bec86e08555a4c7afe57691c24673d5e5f35dc","url":"/apk/KLMusic-Desktop-1.0.11.zip","publishedAt":1797775751},"winlator":{"channel":"winlator","versionName":"1.0.11","size":135121462,"sha256":"847eaccd76acdc108d989c1db2b813126fdaf2d6d877c0647901ef1fe64adf1c","url":"/apk/KLMusic-Winlator-1.0.11.zip","publishedAt":1797775825},"rescueApp":{"channel":"rescueApp","versionName":"1.2","size":16883,"sha256":"6e748d42ee616d1a2ae256adbf9348aa2970a1228f16b83a94b71677b8216aee","url":"/apk/rescue-app.apk","publishedAt":1797419859}}}/*KL_FALLBACK_END*/;
+<script>window.__KL_FALLBACK__=/*KL_FALLBACK_START*/{"ok":true,"source":"github-pages-static","versions":{"stable":{"channel":"stable","versionName":"3.0.10","versionCode":300010,"size":4865271,"sha256":"ab3010d265af31741cdb0a5f3881fc8bb0ae83a24ac9cbfafb08b95ff778b98f","notes":"KL音乐 3.0.10 正式版更新\n\n这是自 2.9.53 以来的一次大版本正式更新，汇总了测试通道验证过的功能：\n\n- 更新预下载：收到更新通知后立即后台下载更新包（所有网络环境），弹窗弹出时通常已下完校验好；点击更新先显示「启动加速引擎中」2 秒，再读实时进度，已下完直接校验安装。取消或关闭弹窗后该版本不再自动预下载，手动检查或有新版本时恢复。\n- 下载提速：更新包差分下载、多线程分段、断点续传、冗余线程接管失败分段，下完哈希校验对上才安装；下载头尾慢、进度空白等问题已优化，≤5% 显示启动加速引擎中，之后显示百分比。\n- 后台检查更新：切后台也能收到更新，回前台约 1 秒弹出；公告与更新除搜索页、歌词页外自动弹出，不再等重启。\n- 歌词大幅改进：多音源投票选共识歌词、每首歌偏移单独记忆（分段条 ±1 秒、0.1 秒一档）、字号默认大并新增特大、行距随字号、上下渐隐范围加大、长句折行不超屏、加载中显示歌词行。歌词匹配放宽：无 DJ/Remix/伤感版等变体词就放行，变体仍严拦，不串歌；播放仍只放完整版原唱。\n- 歌单内歌曲修复：影视插曲等带后缀歌名可正确匹配播放与歌词，Live/演唱会/DJ/翻唱不冒充原唱。\n- 横屏与平板：动态分辨率旋转实时跟随，推荐歌单 5 列，悬浮播放条与底栏同排整体居中，播放胶囊固定长度、长歌名平滑滚动双边渐隐，歌词页按钮间隔与进度条按比例优化。竖屏不变。\n- 主界面标题改为 KL Music，下方温暖小字轮换；搜索、推荐歌单间距优化。\n- 头像圆形裁切（拖动缩放），换头像 2 分钟冷却；绑定邮箱改版为 COUI A版样式，密码掩码与键盘适配。\n- OPPO 流体云收藏按钮接入；随机播放按钮直接切换，三点菜单改为歌词设置。\n- 崩溃保护：崩溃不退桌面进应急后台，10 分钟崩两次下次先弹应急，崩溃日志写到 Download/KL音乐崩溃日志，可一键装 KL急救箱。\n- 公告页标题单行、按钮固定贴底，联系作者跳 QQ 名片。\n- 底层彻查 39 项隐患修复，三项静态审计全过。","url":"/apk/KLMusic-3.0.10.apk","publishedAt":1797565465},"beta":{"channel":"beta","versionName":"3.0.55","versionCode":300055,"size":5115127,"sha256":"18b6587fe1aced995ca252fa1c0a5a136617adb2614d234d42c9ffb741517372","notes":"3.0.55 测试版更新说明\n\n\n\n- 修复更新下载前台服务崩溃（ForegroundServiceDidNotStartInTime）：服务一创建就立即进入前台，取消下载/异常路径也先进入前台再停止，不再被系统判定超时杀进程。","url":"/apk/KLMusic-3.0.55-beta.apk","publishedAt":1797679664},"rescue":{"channel":"rescue","versionName":"2.5.3-rescue","versionCode":21900,"size":4664422,"sha256":"2a5c0a0e14075612f5348f4d1c80643211e23dad75b2e057f2e672e5fc143275","notes":"急救包重打 code21900。","url":"/apk/rescue.apk","publishedAt":1797418702},"desktop":{"channel":"desktop","versionName":"1.0.14","size":85022423,"sha256":"6feaf09de14b061bd9bbef780bb7a805e9d987aaffb6685fe6eaf482e5790837","url":"/apk/KLMusic-Desktop-1.0.14.zip","publishedAt":1797778919},"winlator":{"channel":"winlator","versionName":"1.0.14","size":87971516,"sha256":"fbd6b65b6d07b25347b392762bf6c458e7669958cd64df87013c1cc5da2611e6","url":"/apk/KLMusic-Winlator-1.0.14.zip","publishedAt":1797778958},"rescueApp":{"channel":"rescueApp","versionName":"1.2","size":16883,"sha256":"6e748d42ee616d1a2ae256adbf9348aa2970a1228f16b83a94b71677b8216aee","url":"/apk/rescue-app.apk","publishedAt":1797419859}}}/*KL_FALLBACK_END*/;</script>
+<script>
+/* 版本渲染独立 ES5 脚本：兼容 360 双核/旧 Chromium。
+   静态 HTML 已预渲染快照（零 JS 也必显），本脚本先用内嵌快照再渲染一遍，
+   再用 XHR 并行竞速拉同源 versions.json 与各镜像实时覆盖；
+   全部失败/超时也保留快照，绝不显示暂无。 */
 (function(){
 var MAIN="https://klmusic.go.altare.global";
 function $(id){return document.getElementById(id)}
@@ -129,62 +149,63 @@ function renderAll(j,statusText){
   var v=j.versions,chs=["stable","beta","rescueApp","desktop","winlator"],i;
   for(i=0;i<chs.length;i++){try{renderChannel(chs[i],v[chs[i]])}catch(e){}}
   var d=v.desktop,w=v.winlator,db=$("desktop-btn"),wb=$("winlator-btn"),dm=$("desktop-meta"),wm=$("winlator-meta");
-  if(d&&db)db.textContent="\u76f4\u63a5\u4e0b\u8f7d\u7535\u8111\u6d4b\u8bd5\u7248 v"+d.versionName+"\uff08x64 \u00b7 "+fmtSize(d.size)+"\uff09";
-  if(d&&dm)dm.innerHTML=metaText(d)+"<br>Windows 10 x64\uff0864\u4f4d\uff09\u514d\u5b89\u88c5\u538b\u7f29\u5305\uff0c\u89e3\u538b\u540e\u8fd0\u884c KLMusic.exe \u00b7 \u76f4\u63a5\u70b9\u51fb\u4e0b\u8f7d\uff0c\u652f\u6301\u65ad\u70b9\u7eed\u4f20\u3002\u672a\u505a\u4ee3\u7801\u7b7e\u540d\uff0cWindows \u82e5\u63d0\u793a\u300c\u672a\u77e5\u53d1\u5e03\u8005\u300d\uff0c\u70b9\u300c\u66f4\u591a\u4fe1\u606f \u2192 \u4ecd\u8981\u8fd0\u884c\u300d\u3002";
-  if(w&&wb)wb.textContent="\u4e0b\u8f7d Winlator \u4e13\u7528\u7248 v"+w.versionName+"\uff08x64 \u00b7 "+fmtSize(w.size)+"\uff09";
-  if(w&&wm)wm.textContent="Winlator \u4e13\u7528\u7248 v"+w.versionName+" \u00b7 "+metaText(w);
+  if(d&&db){db.href=MAIN+"/apk/KLMusic-Setup-"+d.versionName+".exe";db.textContent="下载电脑版小安装包 v"+d.versionName+"（EXE安装包 · x64 · 约380KB）";}
+  if(d&&dm)dm.innerHTML=metaText(d)+"<br>Windows 10 x64（64位）EXE 小安装包，\u8fd0\u884c\u540e\u81ea\u52a8\u591a\u955c\u50cf\u4e0b\u8f7d\u4e3b\u7a0b\u5e8f\uff0c\u9ed8\u8ba4\u88c5 D \u76d8\uff08\u65e0 D \u627e\u5176\u4ed6\u975e C \u76d8\uff0c\u5355\u5206\u533a\u88c5 C \u76d8\uff09\uff0c\u684c\u9762\u653e\u5feb\u6377\u65b9\u5f0f \u00b7 \u76f4\u63a5\u70b9\u51fb\u4e0b\u8f7d\uff0c\u652f\u6301\u65ad\u70b9\u7eed\u4f20\u3002\u672a\u505a\u4ee3\u7801\u7b7e\u540d\uff0cWindows \u82e5\u63d0\u793a\u300c\u672a\u77e5\u53d1\u5e03\u8005\u300d\uff0c\u70b9\u300c\u66f4\u591a\u4fe1\u606f \u2192 \u4ecd\u8981\u8fd0\u884c\u300d\u3002";
+  if(w&&wb)wb.textContent="下载 Winlator 专用版 v"+w.versionName+"（ZIP压缩包 · x64 · "+fmtSize(w.size)+"）";
+  if(w&&wm)wm.textContent="Winlator 专用版 v"+w.versionName+"（ZIP压缩包） · "+metaText(w);
   var notes=(v.stable&&v.stable.notes)||(v.beta&&v.beta.notes)||"",np=$("notes");
   if(notes&&np)np.textContent=notes;
   var st=$("status");if(st&&statusText)st.textContent=statusText;
   return true;
 }
 window.__klRenderVersions=renderAll;
-/* 1) 立即渲染快照，必显 */
-renderAll(window.__KL_FALLBACK__,"\u5df2\u663e\u793a\u7248\u672c\u4fe1\u606f \u00b7 \u6b63\u5728\u5b9e\u65f6\u66f4\u65b0\u2026");
+/* 1) 立即渲染快照，必显（静态 HTML 已预渲染同一份，这里再对齐一遍） */
+if(window.__KL_FALLBACK__)renderAll(window.__KL_FALLBACK__,"\u5df2\u663e\u793a\u6700\u8fd1\u7248\u672c\u4fe1\u606f\uff08\u5feb\u7167\uff09\u00b7 \u6b63\u5728\u5b9e\u65f6\u66f4\u65b0\u2026");
 /* 2) XHR 并行竞速实时覆盖（不用 fetch/AbortController/Promise，360 兼容核也能跑） */
 var base=location.pathname.replace(/index\.html$/,"");
 if(base.charAt(base.length-1)!=="/")base+="/";
 var stamp="?t="+new Date().getTime();
 var endpoints=[
-  [base+"versions.json"+stamp,"\u5b98\u7f51\u540c\u6e90"],
-  [MAIN+"/api/public/versions"+stamp,"\u4e3b\u670d"],
-  ["https://4cv4fnuc28.apps.bot-hosting.cloud/api/public/versions"+stamp,"Bot"],
-  ["https://klmusic.up.railway.app/api/public/versions"+stamp,"Railway"],
-  ["https://chinakl-node.fadehost.app/api/public/versions"+stamp,"Fade"],
-  ["https://no85z549-express-chinakl-node.apps-5.websson.cloud/api/public/versions"+stamp,"Uppcoder"],
-  ["https://3000-agrizlrkx3roqjg6zrdeqgpvem.instabox.tech/api/public/versions"+stamp,"InstaBox"]
+  [base+"versions.json"+stamp,"\u5b98\u7f51\u540c\u6e90",3000],
+  [MAIN+"/api/public/versions"+stamp,"\u4e3b\u670d",4000],
+  ["https://4cv4fnuc28.apps.bot-hosting.cloud/api/public/versions"+stamp,"Bot",4000],
+  ["https://klmusic.up.railway.app/api/public/versions"+stamp,"Railway",4000],
+  ["https://chinakl-node.fadehost.app/api/public/versions"+stamp,"Fade",4000],
+  ["https://no85z549-express-chinakl-node.apps-5.websson.cloud/api/public/versions"+stamp,"Uppcoder",4000],
+  ["https://3000-agrizlrkx3roqjg6zrdeqgpvem.instabox.tech/api/public/versions"+stamp,"InstaBox",4000]
 ];
 var done=false,left=endpoints.length;
 function failOne(){
   if(done)return;
   if(--left<=0){var st=$("status");if(st)st.textContent="\u5df2\u663e\u793a\u6700\u8fd1\u7248\u672c\u4fe1\u606f \u00b7 \u5b9e\u65f6\u63a5\u53e3\u6682\u65f6\u62c9\u4e0d\u5230\uff0c\u4e0b\u8f7d\u6309\u94ae\u6307\u5411\u6700\u65b0\u7248"}
 }
-for(var i=0;i<endpoints.length;i++)(function(url,label){
-  var xhr;
+for(var i=0;i<endpoints.length;i++)(function(url,label,timeoutMs){
+  var xhr,settled=false,timer=null;
+  function settle(){if(settled)return false;settled=true;if(timer)clearTimeout(timer);return true}
   try{xhr=new XMLHttpRequest()}catch(e){failOne();return}
   try{
     xhr.open("GET",url,true);
-    try{xhr.timeout=5000}catch(e){}
+    try{xhr.timeout=timeoutMs}catch(e){}
+    timer=setTimeout(function(){if(settle()){try{xhr.abort()}catch(e){}failOne()}},timeoutMs);
     xhr.onreadystatechange=function(){
       if(xhr.readyState!==4)return;
-      if(done)return;
+      if(done){settle();return}
       try{
         if(xhr.status>=200&&xhr.status<300){
           var j=JSON.parse(xhr.responseText);
           if(j&&j.ok&&j.versions&&j.versions.desktop){
-            done=true;
-            renderAll(j,"\u5df2\u5b9e\u65f6\u66f4\u65b0 \u00b7 \u6765\u6e90\uff1a"+label);
+            if(settle()){done=true;renderAll(j,"\u5df2\u5b9e\u65f6\u66f4\u65b0 \u00b7 \u6765\u6e90\uff1a"+label)}
             return;
           }
         }
       }catch(e){}
-      failOne();
+      if(settle())failOne();
     };
-    xhr.onerror=failOne;
-    xhr.ontimeout=failOne;
+    xhr.onerror=function(){if(settle())failOne()};
+    xhr.ontimeout=function(){if(settle())failOne()};
     xhr.send();
-  }catch(e){failOne()}
-})(endpoints[i][0],endpoints[i][1]);
+  }catch(e){if(settle())failOne()}
+})(endpoints[i][0],endpoints[i][1],endpoints[i][2]);
 })();
 </script>
 </body>
