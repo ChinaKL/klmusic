@@ -82,6 +82,7 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
 <script>
 // 版本不写死：依次拉备用服务器、主服务器的公开版本接口，任一成功即动态渲染。
 const ENDPOINTS=[
+  "./versions.json",
   "https://klmusic.go.altare.global/api/public/versions",
   "https://4cv4fnuc28.apps.bot-hosting.cloud/api/public/versions",
   "https://klmusic.up.railway.app/api/public/versions",
@@ -91,6 +92,7 @@ const ENDPOINTS=[
 ];
 const MAIN="https://klmusic.go.altare.global";
 const MIRRORS=[["Bot","https://4cv4fnuc28.apps.bot-hosting.cloud"],["Railway","https://klmusic.up.railway.app"],["Fade","https://chinakl-node.fadehost.app"],["Uppcoder","https://no85z549-express-chinakl-node.apps-5.websson.cloud"],["InstaBox","https://3000-agrizlrkx3roqjg6zrdeqgpvem.instabox.tech"]];
+function timeoutSignal(ms){const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
 function fmtSize(n){if(!n)return"";return (n/1048576).toFixed(2)+" MB"}
 function fmtDate(s){if(!s)return"";const d=new Date(s*1000);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function absUrl(u){if(!u)return"";return u.startsWith("http")?u:MAIN+u}
@@ -120,7 +122,7 @@ async function multiDownload(data, btn){
     btn.textContent="自动测速选线路 "+(ci+1)+"/"+cand.length+"…";
     let cpu=null,rssRatio=null;
     try{
-      const lr=await fetch(base+"/load",{cache:"no-store",signal:AbortSignal.timeout(2500)});
+      const lr=await fetch(base+"/load",{cache:"no-store",signal:timeoutSignal(2500)});
       if(lr.ok){const lj=await lr.json();
         if(typeof lj.cpuPercent==="number")cpu=lj.cpuPercent;
         const lim=lj.watchdog&&lj.watchdog.rssLimitMB;
@@ -209,7 +211,7 @@ async function multiDownload(data, btn){
 
 async function load(){
   // 全部接口并行竞速+4秒超时：国内某域名被墙/慢不再串行干等几十秒显示暂无
-  const tries=ENDPOINTS.map(url=>fetch(url,{cache:"no-store",signal:AbortSignal.timeout(4000)})
+  const tries=ENDPOINTS.map(url=>fetch(url,{cache:"no-store",signal:timeoutSignal(4000)})
     .then(async r=>{if(!r.ok)throw 0;const j=await r.json();if(!j.ok||!j.versions||!j.versions.desktop)throw 0;return{url,j}}));
   try{
     const {url,j}=await Promise.any(tries);
