@@ -24,7 +24,7 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
 .author .name{font-size:26px;font-weight:800;color:#fff}
 .author a{color:#9fd8ff;text-decoration:none}
 .qqbtn{display:inline-block;margin-top:12px;padding:11px 18px;border-radius:999px;background:#1b2b4a;border:1px solid #2c4470;color:#fff!important;font-weight:700}
-.small{font-size:13px;color:#7f92b5}
+.small{font-size:13px;color:#7f92b5}.mirrors{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mirrors a{flex:1;text-align:center;padding:9px 6px;border-radius:999px;background:#16263f;border:1px solid #2c4470;color:#9fd8ff;text-decoration:none;font-size:13px;font-weight:700}
 </style>
 </head>
 <body>
@@ -41,19 +41,19 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
       <div class="tag">推荐 · 稳定</div><h2>正式版</h2>
       <div class="ver" id="stable-ver">获取中…</div>
       <div class="meta" id="stable-meta">版本信息实时拉取，不写死。</div>
-      <a class="btn" id="stable-btn" href="https://klmusic.go.altare.global/download?channel=stable">下载正式版</a>
+      <a class="btn" id="stable-btn" href="https://klmusic.go.altare.global/download?channel=stable">下载正式版</a><div class="mirrors" id="stable-mirrors"></div>
     </article>
     <article class="card">
       <div class="tag">最新功能 · 可能不稳定</div><h2>测试版</h2>
       <div class="ver" id="beta-ver">获取中…</div>
       <div class="meta" id="beta-meta">版本信息实时拉取，不写死。</div>
-      <a class="btn secondary" id="beta-btn" href="https://klmusic.go.altare.global/download?channel=beta">下载测试版</a>
+      <a class="btn secondary" id="beta-btn" href="https://klmusic.go.altare.global/download?channel=beta">下载测试版</a><div class="mirrors" id="beta-mirrors"></div>
     </article>
     <article class="card">
       <div class="tag">崩溃应急</div><h2>KL急救箱</h2>
-      <div class="ver">v1.2</div>
-      <div class="meta">独立急救工具，主程序打不开时用它回退修复。</div>
-      <a class="btn secondary" href="https://klmusic.go.altare.global/apk/rescue-app.apk">下载急救箱</a>
+      <div class="ver" id="rescueApp-ver">获取中…</div>
+      <div class="meta" id="rescueApp-meta">独立急救工具，主程序打不开时用它回退修复。版本实时拉取。</div>
+      <a class="btn secondary" id="rescueApp-btn" href="https://klmusic.go.altare.global/apk/rescue-app.apk">下载急救箱</a><div class="mirrors" id="rescueApp-mirrors"></div>
     </article>
   </section>
 
@@ -61,7 +61,7 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
     <h2>电脑版（Windows · x64）</h2>
     <div class="grid" style="margin-top:0">
       <article class="card"><div class="tag">正式版</div><h2>电脑正式版</h2><div class="ver">公测中</div><div class="meta">目前公测中，无正式版（x64）。</div><a class="btn secondary" aria-disabled="true" style="opacity:.55;pointer-events:none">暂无正式版下载</a></article>
-      <article class="card"><div class="tag">公测 · 测试版</div><h2>电脑测试版</h2><div class="ver">v1.0.6</div><div class="meta">Windows 10 x64 (64位) 压缩包 · 直接点击下载，支持断点续传。未做代码签名，Windows 若提示「未知发布者」，点「更多信息 → 仍要运行」。<br>Winlator 专用版 v1.0.6</div><a class="btn" href="https://klmusic.go.altare.global/apk/KLMusic-Desktop-1.0.6.zip" download>直接下载电脑测试版 v1.0.6（x64）</a><a class="btn secondary" href="https://klmusic.go.altare.global/apk/KLMusic-Winlator-1.0.6.zip" download>下载 Winlator 专用版 v1.0.6 (x64)</a></article>
+      <article class="card"><div class="tag">公测 · 测试版</div><h2>电脑测试版</h2><div class="ver" id="desktop-ver">获取中…</div><div class="meta" id="desktop-meta">版本实时拉取，不写死。</div><a class="btn" id="desktop-btn" href="#" download>直接下载电脑测试版（x64）</a><div class="mirrors" id="desktop-mirrors"></div><div class="meta" id="winlator-meta" style="margin-top:14px;min-height:0">Winlator 专用版获取中…</div><a class="btn secondary" id="winlator-btn" href="#" download>下载 Winlator 专用版（x64）</a><div class="mirrors" id="winlator-mirrors"></div></article>
     </div>
   </section>
 
@@ -83,22 +83,94 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
 // 版本不写死：依次拉备用服务器、主服务器的公开版本接口，任一成功即动态渲染。
 const ENDPOINTS=[
   "https://4cv4fnuc28.apps.bot-hosting.cloud/api/public/versions",
-  "https://node-production-b495f45b.up.railway.app/api/public/versions",
+  "https://klmusic.up.railway.app/api/public/versions",
   "https://chinakl-node.fadehost.app/api/public/versions",
   "https://no85z549-express-chinakl-node.apps-5.websson.cloud/api/public/versions",
   "https://klmusic.go.altare.global/api/public/versions"
 ];
 const MAIN="https://klmusic.go.altare.global";
+const MIRRORS=[["线路2·Bot","https://4cv4fnuc28.apps.bot-hosting.cloud"],["线路3·Railway","https://klmusic.up.railway.app"],["线路4·Fade","https://chinakl-node.fadehost.app"],["线路5·Uppcoder","https://no85z549-express-chinakl-node.apps-5.websson.cloud"]];
 function fmtSize(n){if(!n)return"";return (n/1048576).toFixed(2)+" MB"}
 function fmtDate(s){if(!s)return"";const d=new Date(s*1000);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function absUrl(u){if(!u)return"";return u.startsWith("http")?u:MAIN+u}
 function render(ch,data){
-  if(!data)return;
+  if(!data){const v=document.getElementById(ch+"-ver");if(v)v.textContent="暂无";return;}
   const ver=document.getElementById(ch+"-ver"),meta=document.getElementById(ch+"-meta"),btn=document.getElementById(ch+"-btn");
   ver.textContent=data.versionName?("v"+data.versionName):"最新版";
   meta.textContent=[fmtSize(data.size),fmtDate(data.publishedAt),data.sha256?("SHA-256 "+data.sha256.slice(0,12)+"…"):""].filter(Boolean).join(" · ")||"点击下载最新版";
-  if(data.url)btn.href=absUrl(data.url);
+  if(data.url){btn.href=absUrl(data.url);btn.onclick=e=>{e.preventDefault();multiDownload(data,btn)};
+    const box=document.getElementById(ch+"-mirrors");
+    if(box){box.innerHTML="";const fn=data.url.split("/").pop();
+      MIRRORS.forEach(([label,base])=>{const a=document.createElement("a");
+        a.href=base+"/apk/"+fn;a.textContent=label;a.download="";box.appendChild(a)})}}
 }
+
+// 本机多线程分片下载：4 并发跨镜像拉 Range 分片，单镜像同时只占 1 个
+// worker、主服最多 1 个，保护服务器；分片失败自动换线路重试。
+async function multiDownload(data, btn){
+  const fn=data.url.split("/").pop(), size=data.size;
+  if(!size||size<1048576){location.href=absUrl(data.url);return}
+  const orig=btn.textContent; btn.style.pointerEvents="none";
+  btn.textContent="测速选线路…";
+  // 先探活：只保留真能206的线路（旧版把404镜像也排进轮转，每片白等重试，
+  // 是网页100k/s主因之一）；软件内快是直连主服多线程+差分，网页复用直连分片。
+  const cand=[MAIN,...MIRRORS.map(m=>m[1])];
+  const bases=[];
+  await Promise.all(cand.map(async b=>{
+    try{const r=await fetch(b+"/apk/"+fn,{headers:{Range:"bytes=0-0"}});
+      if(r.status===206){await r.arrayBuffer();bases.push(b)}}catch(e){}
+  }));
+  if(!bases.length){btn.textContent="线路都拉不到，点下方单线路直链";btn.style.pointerEvents="";return}
+  // 单连接被限速时靠并发叠加：12 worker、512KB小片（旧4并发2MB大片，
+  // 一片慢全队等）；每线路最多4并发保护服务器。
+  const CHUNK=512*1024, n=Math.ceil(size/CHUNK);
+  const parts=new Array(n); let next=0, done=0, got=0; const t0=Date.now();
+  const inflight=new Map(bases.map(b=>[b,0]));
+  async function fetchChunk(i){
+    const start=i*CHUNK, end=Math.min(size-1,start+CHUNK-1);
+    let lastErr;
+    for(let a=0;a<6;a++){
+      const base=bases.slice().sort((x,y)=>inflight.get(x)-inflight.get(y))[0];
+      if(inflight.get(base)>=4){await new Promise(r=>setTimeout(r,80));continue}
+      inflight.set(base,inflight.get(base)+1);
+      try{
+        const r=await fetch(base+"/apk/"+fn,{headers:{Range:"bytes="+start+"-"+end}});
+        if(r.status!==206) throw new Error("status "+r.status);
+        const buf=await r.arrayBuffer();
+        if(buf.byteLength!==end-start+1) throw new Error("short chunk");
+        return buf;
+      }catch(e){lastErr=e;await new Promise(r=>setTimeout(r,300*(a+1)))}
+      finally{inflight.set(base,inflight.get(base)-1)}
+    }
+    throw lastErr||new Error("chunk fail");
+  }
+  async function worker(){
+    while(next<n){
+      const i=next++;
+      parts[i]=await fetchChunk(i);
+      done++; got+=parts[i].byteLength;
+      const pct=Math.round(got/size*100);
+      const mbps=(got/1048576/((Date.now()-t0)/1000)).toFixed(1);
+      btn.textContent="多线程下载中 "+pct+"% · "+mbps+" MB/s（12并发·"+bases.length+"线路）";
+    }
+  }
+  try{
+    await Promise.all(Array.from({length:12},worker));
+    const blob=new Blob(parts,{type:"application/octet-stream"});
+    if(data.sha256&&crypto.subtle){
+      btn.textContent="校验 SHA-256…";
+      const h=await crypto.subtle.digest("SHA-256",await blob.arrayBuffer());
+      const hex=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");
+      if(hex!==data.sha256) throw new Error("SHA-256 校验不一致，请换线路重下");
+    }
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download=fn;document.body.appendChild(a);a.click();a.remove();
+    btn.textContent="下载完成 ✓ "+orig;
+  }catch(e){
+    btn.textContent="多线程失败（"+e.message+"），点下方单线路直链";
+  }finally{btn.style.pointerEvents=""}
+}
+
 async function load(){
   for(const url of ENDPOINTS){
     try{
@@ -106,16 +178,16 @@ async function load(){
       if(!r.ok)continue;
       const j=await r.json();
       if(!j.ok||!j.versions)continue;
-      render("stable",j.versions.stable);render("beta",j.versions.beta);
+      ["stable","beta","rescueApp","desktop","winlator"].forEach(ch=>render(ch,j.versions[ch]));const d=j.versions.desktop,w=j.versions.winlator;if(d)document.getElementById("desktop-btn").textContent="直接下载电脑测试版 v"+d.versionName+"（x64 · "+fmtSize(d.size)+"）";if(w){document.getElementById("winlator-btn").textContent="下载 Winlator 专用版 v"+w.versionName+"（x64 · "+fmtSize(w.size)+"）";document.getElementById("winlator-meta").textContent="Winlator 专用版 v"+w.versionName+" · "+[fmtSize(w.size),fmtDate(w.publishedAt),w.sha256?("SHA-256 "+w.sha256.slice(0,12)+"…"):""].filter(Boolean).join(" · ")}if(d)document.getElementById("desktop-meta").innerHTML=[fmtSize(d.size),fmtDate(d.publishedAt),d.sha256?("SHA-256 "+d.sha256.slice(0,12)+"…"):""].filter(Boolean).join(" · ")+"<br>Windows 10 x64（64位）免安装压缩包，解压后运行 KLMusic.exe · 直接点击下载，支持断点续传。未做代码签名，Windows 若提示「未知发布者」，点「更多信息 → 仍要运行」。";
       const notes=(j.versions.stable&&j.versions.stable.notes)||(j.versions.beta&&j.versions.beta.notes)||"";
       if(notes)document.getElementById("notes").textContent=notes;
       document.getElementById("status").textContent="已实时更新 · 来源："+(j.source||new URL(url).hostname);
       return;
     }catch(e){/* 试下一台 */}
   }
-  document.getElementById("status").textContent="版本接口暂时拉不到，下载按钮仍指向服务器最新版";
+  document.getElementById("status").textContent="版本接口暂时拉不到，下载按钮仍指向服务器最新版，多线路可换着试，支持断点续传";
   document.getElementById("notes").textContent="暂时拉不到更新说明，请稍后刷新。下载按钮会自动跳转到服务器当前最新版。";
-  ["stable","beta"].forEach(ch=>{document.getElementById(ch+"-ver").textContent="最新版"});
+  ["stable","beta","rescueApp","desktop"].forEach(ch=>{document.getElementById(ch+"-ver").textContent="暂无";document.getElementById(ch+"-meta").textContent="暂时拉不到版本信息，请稍后刷新。"});document.getElementById("winlator-meta").textContent="Winlator 专用版暂无信息";
 }
 load();
 </script>
