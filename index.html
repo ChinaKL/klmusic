@@ -83,7 +83,26 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
 /* 版本渲染独立 ES5 脚本：兼容 360 双核/旧 Chromium。
    先渲染内嵌的最近版本快照保证必显，再用 XHR 拉同源 versions.json
    与各镜像接口实时覆盖；全部失败也保留快照，绝不显示暂无。 */
-window.__KL_FALLBACK__=/*KL_FALLBACK_START*/{"ok":true,"source":"github-pages-static","versions":{"stable":{"channel":"stable","versionName":"3.0.10","versionCode":300010,"size":4865271,"sha256":"ab3010d265af31741cdb0a5f3881fc8bb0ae83a24ac9cbfafb08b95ff778b98f","notes":"KL音乐 3.0.10 正式版更新\n\n这是自 2.9.53 以来的一次大版本正式更新，汇总了测试通道验证过的功能：\n\n- 更新预下载：收到更新通知后立即后台下载更新包（所有网络环境），弹窗弹出时通常已下完校验好；点击更新先显示「启动加速引擎中」2 秒，再读实时进度，已下完直接校验安装。取消或关闭弹窗后该版本不再自动预下载，手动检查或有新版本时恢复。\n- 下载提速：更新包差分下载、多线程分段、断点续传、冗余线程接管失败分段，下完哈希校验对上才安装；下载头尾慢、进度空白等问题已优化，≤5% 显示启动加速引擎中，之后显示百分比。\n- 后台检查更新：切后台也能收到更新，回前台约 1 秒弹出；公告与更新除搜索页、歌词页外自动弹出，不再等重启。\n- 歌词大幅改进：多音源投票选共识歌词、每首歌偏移单独记忆（分段条 ±1 秒、0.1 秒一档）、字号默认大并新增特大、行距随字号、上下渐隐范围加大、长句折行不超屏、加载中显示歌词行。歌词匹配放宽：无 DJ/Remix/伤感版等变体词就放行，变体仍严拦，不串歌；播放仍只放完整版原唱。\n- 歌单内歌曲修复：影视插曲等带后缀歌名可正确匹配播放与歌词，Live/演唱会/DJ/翻唱不冒充原唱。\n- 横屏与平板：动态分辨率旋转实时跟随，推荐歌单 5 列，悬浮播放条与底栏同排整体居中，播放胶囊固定长度、长歌名平滑滚动双边渐隐，歌词页按钮间隔与进度条按比例优化。竖屏不变。\n- 主界面标题改为 KL Music，下方温暖小字轮换；搜索、推荐歌单间距优化。\n- 头像圆形裁切（拖动缩放），换头像 2 分钟冷却；绑定邮箱改版为 COUI A版样式，密码掩码与键盘适配。\n- OPPO 流体云收藏按钮接入；随机播放按钮直接切换，三点菜单改为歌词设置。\n- 崩溃保护：崩溃不退桌面进应急后台，10 分钟崩两次下次先弹应急，崩溃日志写到 Download/KL音乐崩溃日志，可一键装 KL急救箱。\n- 公告页标题单行、按钮固定贴底，联系作者跳 QQ 名片。\n- 底层彻查 39 项隐患修复，三项静态审计全过。","url":"/apk/KLMusic-3.0.10.apk","publishedAt":1797565465},"beta":{"channel":"beta","versionName":"3.0.55","versionCode":300055,"size":5115127,"sha256":"18b6587fe1aced995ca252fa1c0a5a136617adb2614d234d42c9ffb741517372","notes":"3.0.55 测试版更新说明\n\n\n\n- 修复更新下载前台服务崩溃（ForegroundServiceDidNotStartInTime）：服务一创建就立即进入前台，取消下载/异常路径也先进入前台再停止，不再被系统判定超时杀进程。","url":"/apk/KLMusic-3.0.55-beta.apk","publishedAt":1797679664},"rescue":{"channel":"rescue","versionName":"2.5.3-rescue","versionCode":21900,"size":4664422,"sha256":"2a5c0a0e14075612f5348f4d1c80643211e23dad75b2e057f2e672e5fc143275","notes":"急救包重打 code21900。","url":"/apk/rescue.apk","publishedAt":1797418702},"desktop":{"channel":"desktop","versionName":"1.0.10","size":131967165,"sha256":"1e3b2bfb6154b3ff96e782bcfcd2e4f8694cf11434832f7bb76f039026a8a61d","url":"/apk/KLMusic-Desktop-1.0.10.zip","publishedAt":1797773646},"winlator":{"channel":"winlator","versionName":"1.0.10","size":134917267,"sha256":"eca2203efd340bd4f395d81636ef5670f6d5af2b92a286fe70228dfeb667cf1c","url":"/apk/KLMusic-Winlator-1.0.10.zip","publishedAt":1797773724},"rescueApp":{"channel":"rescueApp","versionName":"1.2","size":16883,"sha256":"6e748d42ee616d1a2ae256adbf9348aa2970a1228f16b83a94b71677b8216aee","url":"/apk/rescue-app.apk","publishedAt":1797419859}}}/*KL_FALLBACK_END*/;
+window.__KL_FALLBACK__=/*KL_FALLBACK_START*/{"ok":true,"source":"github-pages-static","versions":{"stable":{"channel":"stable","versionName":"3.0.10","versionCode":300010,"size":4865271,"sha256":"ab3010d265af31741cdb0a5f3881fc8bb0ae83a24ac9cbfafb08b95ff778b98f","notes":"KL音乐 3.0.10 正式版更新
+
+这是自 2.9.53 以来的一次大版本正式更新，汇总了测试通道验证过的功能：
+
+- 更新预下载：收到更新通知后立即后台下载更新包（所有网络环境），弹窗弹出时通常已下完校验好；点击更新先显示「启动加速引擎中」2 秒，再读实时进度，已下完直接校验安装。取消或关闭弹窗后该版本不再自动预下载，手动检查或有新版本时恢复。
+- 下载提速：更新包差分下载、多线程分段、断点续传、冗余线程接管失败分段，下完哈希校验对上才安装；下载头尾慢、进度空白等问题已优化，≤5% 显示启动加速引擎中，之后显示百分比。
+- 后台检查更新：切后台也能收到更新，回前台约 1 秒弹出；公告与更新除搜索页、歌词页外自动弹出，不再等重启。
+- 歌词大幅改进：多音源投票选共识歌词、每首歌偏移单独记忆（分段条 ±1 秒、0.1 秒一档）、字号默认大并新增特大、行距随字号、上下渐隐范围加大、长句折行不超屏、加载中显示歌词行。歌词匹配放宽：无 DJ/Remix/伤感版等变体词就放行，变体仍严拦，不串歌；播放仍只放完整版原唱。
+- 歌单内歌曲修复：影视插曲等带后缀歌名可正确匹配播放与歌词，Live/演唱会/DJ/翻唱不冒充原唱。
+- 横屏与平板：动态分辨率旋转实时跟随，推荐歌单 5 列，悬浮播放条与底栏同排整体居中，播放胶囊固定长度、长歌名平滑滚动双边渐隐，歌词页按钮间隔与进度条按比例优化。竖屏不变。
+- 主界面标题改为 KL Music，下方温暖小字轮换；搜索、推荐歌单间距优化。
+- 头像圆形裁切（拖动缩放），换头像 2 分钟冷却；绑定邮箱改版为 COUI A版样式，密码掩码与键盘适配。
+- OPPO 流体云收藏按钮接入；随机播放按钮直接切换，三点菜单改为歌词设置。
+- 崩溃保护：崩溃不退桌面进应急后台，10 分钟崩两次下次先弹应急，崩溃日志写到 Download/KL音乐崩溃日志，可一键装 KL急救箱。
+- 公告页标题单行、按钮固定贴底，联系作者跳 QQ 名片。
+- 底层彻查 39 项隐患修复，三项静态审计全过。","url":"/apk/KLMusic-3.0.10.apk","publishedAt":1797565465},"beta":{"channel":"beta","versionName":"3.0.55","versionCode":300055,"size":5115127,"sha256":"18b6587fe1aced995ca252fa1c0a5a136617adb2614d234d42c9ffb741517372","notes":"3.0.55 测试版更新说明
+
+
+
+- 修复更新下载前台服务崩溃（ForegroundServiceDidNotStartInTime）：服务一创建就立即进入前台，取消下载/异常路径也先进入前台再停止，不再被系统判定超时杀进程。","url":"/apk/KLMusic-3.0.55-beta.apk","publishedAt":1797679664},"rescue":{"channel":"rescue","versionName":"2.5.3-rescue","versionCode":21900,"size":4664422,"sha256":"2a5c0a0e14075612f5348f4d1c80643211e23dad75b2e057f2e672e5fc143275","notes":"急救包重打 code21900。","url":"/apk/rescue.apk","publishedAt":1797418702},"desktop":{"channel":"desktop","versionName":"1.0.11","size":132168563,"sha256":"259b7720b4f0737b2940731513bec86e08555a4c7afe57691c24673d5e5f35dc","url":"/apk/KLMusic-Desktop-1.0.11.zip","publishedAt":1797775751},"winlator":{"channel":"winlator","versionName":"1.0.11","size":135121462,"sha256":"847eaccd76acdc108d989c1db2b813126fdaf2d6d877c0647901ef1fe64adf1c","url":"/apk/KLMusic-Winlator-1.0.11.zip","publishedAt":1797775825},"rescueApp":{"channel":"rescueApp","versionName":"1.2","size":16883,"sha256":"6e748d42ee616d1a2ae256adbf9348aa2970a1228f16b83a94b71677b8216aee","url":"/apk/rescue-app.apk","publishedAt":1797419859}}}/*KL_FALLBACK_END*/;
 (function(){
 var MAIN="https://klmusic.go.altare.global";
 function $(id){return document.getElementById(id)}
