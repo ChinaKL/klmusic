@@ -82,14 +82,15 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
 <script>
 // 版本不写死：依次拉备用服务器、主服务器的公开版本接口，任一成功即动态渲染。
 const ENDPOINTS=[
+  "https://klmusic.go.altare.global/api/public/versions",
   "https://4cv4fnuc28.apps.bot-hosting.cloud/api/public/versions",
   "https://klmusic.up.railway.app/api/public/versions",
   "https://chinakl-node.fadehost.app/api/public/versions",
   "https://no85z549-express-chinakl-node.apps-5.websson.cloud/api/public/versions",
-  "https://klmusic.go.altare.global/api/public/versions"
+  "https://3000-agrizlrkx3roqjg6zrdeqgpvem.instabox.tech/api/public/versions"
 ];
 const MAIN="https://klmusic.go.altare.global";
-const MIRRORS=[["线路2·Bot","https://4cv4fnuc28.apps.bot-hosting.cloud"],["线路3·Railway","https://klmusic.up.railway.app"],["线路4·Fade","https://chinakl-node.fadehost.app"],["线路5·Uppcoder","https://no85z549-express-chinakl-node.apps-5.websson.cloud"]];
+const MIRRORS=[["Bot","https://4cv4fnuc28.apps.bot-hosting.cloud"],["Railway","https://klmusic.up.railway.app"],["Fade","https://chinakl-node.fadehost.app"],["Uppcoder","https://no85z549-express-chinakl-node.apps-5.websson.cloud"],["InstaBox","https://3000-agrizlrkx3roqjg6zrdeqgpvem.instabox.tech"]];
 function fmtSize(n){if(!n)return"";return (n/1048576).toFixed(2)+" MB"}
 function fmtDate(s){if(!s)return"";const d=new Date(s*1000);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function absUrl(u){if(!u)return"";return u.startsWith("http")?u:MAIN+u}
@@ -104,7 +105,8 @@ function render(ch,data){
 // 本机多线程分片下载：4 并发跨镜像拉 Range 分片，单镜像同时只占 1 个
 // worker、主服最多 1 个，保护服务器；分片失败自动换线路重试。
 async function multiDownload(data, btn){
-  const fn=data.url.split("/").pop(), size=data.size;
+  const fn=data.url.split("/").pop(); let size=data.size;
+  if(!size){ try{const hr=await fetch(MAIN+"/apk/"+fn,{method:"HEAD"});size=+hr.headers.get("content-length")||0}catch(e){} }
   if(!size){location.href=absUrl(data.url);return}
   const orig=btn.textContent; btn.style.pointerEvents="none";
   // 自动选线：点击后逐线后台 fetch 目标文件前 1MB 分片测速（fetch 读入
@@ -156,10 +158,10 @@ async function multiDownload(data, btn){
   btn.textContent="已选 "+best.label+"（测速 "+best.mbps.toFixed(1)+" MB/s"+(best.cpu!==null?" · CPU "+Math.round(best.cpu)+"%":"")+"），开始下载…";
   // 单连接被限速时靠并发叠加：12 worker、512KB小片（旧4并发2MB大片，
   // 一片慢全队等）；每线路最多4并发保护服务器。
-  const CHUNK=512*1024, n=Math.ceil(size/CHUNK);
+  const CHUNK=1024*1024, n=Math.ceil(size/CHUNK);
   const parts=new Array(n); let next=0, done=0, got=0; const t0=Date.now();
   const inflight=new Map(bases.map(b=>[b,0]));
-  const capOf=new Map(bases.map((b,i)=>[b,[6,4,2][i]||2]));
+  const capOf=new Map(bases.map(b=>[b,4])); // 与服务器单IP并发上限4对齐，避免429重试拖速
   async function fetchChunk(i){
     const start=i*CHUNK, end=Math.min(size-1,start+CHUNK-1);
     let lastErr;
@@ -206,22 +208,26 @@ async function multiDownload(data, btn){
 }
 
 async function load(){
-  for(const url of ENDPOINTS){
-    try{
-      const r=await fetch(url,{cache:"no-store"});
-      if(!r.ok)continue;
-      const j=await r.json();
-      if(!j.ok||!j.versions)continue;
+  // 全部接口并行竞速+4秒超时：国内某域名被墙/慢不再串行干等几十秒显示暂无
+  const tries=ENDPOINTS.map(url=>fetch(url,{cache:"no-store",signal:AbortSignal.timeout(4000)})
+    .then(async r=>{if(!r.ok)throw 0;const j=await r.json();if(!j.ok||!j.versions||!j.versions.desktop)throw 0;return{url,j}}));
+  try{
+    const {url,j}=await Promise.any(tries);
       ["stable","beta","rescueApp","desktop","winlator"].forEach(ch=>render(ch,j.versions[ch]));const d=j.versions.desktop,w=j.versions.winlator;if(d)document.getElementById("desktop-btn").textContent="直接下载电脑测试版 v"+d.versionName+"（x64 · "+fmtSize(d.size)+"）";if(w){document.getElementById("winlator-btn").textContent="下载 Winlator 专用版 v"+w.versionName+"（x64 · "+fmtSize(w.size)+"）";document.getElementById("winlator-meta").textContent="Winlator 专用版 v"+w.versionName+" · "+[fmtSize(w.size),fmtDate(w.publishedAt),w.sha256?("SHA-256 "+w.sha256.slice(0,12)+"…"):""].filter(Boolean).join(" · ")}if(d)document.getElementById("desktop-meta").innerHTML=[fmtSize(d.size),fmtDate(d.publishedAt),d.sha256?("SHA-256 "+d.sha256.slice(0,12)+"…"):""].filter(Boolean).join(" · ")+"<br>Windows 10 x64（64位）免安装压缩包，解压后运行 KLMusic.exe · 直接点击下载，支持断点续传。未做代码签名，Windows 若提示「未知发布者」，点「更多信息 → 仍要运行」。";
       const notes=(j.versions.stable&&j.versions.stable.notes)||(j.versions.beta&&j.versions.beta.notes)||"";
       if(notes)document.getElementById("notes").textContent=notes;
       document.getElementById("status").textContent="已实时更新 · 来源："+(j.source||new URL(url).hostname);
       return;
-    }catch(e){/* 试下一台 */}
-  }
-  document.getElementById("status").textContent="版本接口暂时拉不到，下载按钮仍指向服务器最新版";
-  document.getElementById("notes").textContent="暂时拉不到更新说明，请稍后刷新。下载按钮会自动跳转到服务器当前最新版。";
-  ["stable","beta","rescueApp","desktop"].forEach(ch=>{document.getElementById(ch+"-ver").textContent="暂无";document.getElementById(ch+"-meta").textContent="暂时拉不到版本信息，请稍后刷新。"});document.getElementById("winlator-meta").textContent="Winlator 专用版暂无信息";
+  }catch(e){}
+  document.getElementById("status").textContent="版本接口暂时拉不到，下载按钮指向服务器最新版";
+  document.getElementById("notes").textContent="暂时拉不到更新说明，请稍后刷新。下载按钮会自动下载服务器当前最新版。";
+  ["stable","beta","rescueApp"].forEach(ch=>{document.getElementById(ch+"-ver").textContent="暂无";document.getElementById(ch+"-meta").textContent="暂时拉不到版本信息，请稍后刷新。"}); 
+  // 电脑版兜底：latest 别名真镜像多线下载，不再显示暂无点不动
+  render("desktop",{versionName:"最新",url:"/apk/KLMusic-Desktop-latest.zip"});
+  document.getElementById("desktop-btn").textContent="直接下载电脑测试版最新版（x64）";
+  const wb=document.getElementById("winlator-btn");
+  wb.onclick=e=>{e.preventDefault();multiDownload({url:"/apk/KLMusic-Winlator-latest.zip"},wb)};
+  document.getElementById("winlator-meta").textContent="Winlator 专用版最新版";
 }
 load();
 </script>
