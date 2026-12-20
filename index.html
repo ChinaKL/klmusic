@@ -41,13 +41,13 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
       <div class="tag">推荐 · 稳定</div><h2>正式版</h2>
       <div class="ver" id="stable-ver">获取中…</div>
       <div class="meta" id="stable-meta">版本信息实时拉取，不写死。</div>
-      <a class="btn" id="stable-btn" href="https://klmusic.go.altare.global/download?channel=stable">下载正式版</a>
+      <a class="btn" id="stable-btn" href="https://klmusic.go.altare.global/apk/KLMusic-3.0.10.apk">下载正式版</a>
     </article>
     <article class="card">
       <div class="tag">最新功能 · 可能不稳定</div><h2>测试版</h2>
       <div class="ver" id="beta-ver">获取中…</div>
       <div class="meta" id="beta-meta">版本信息实时拉取，不写死。</div>
-      <a class="btn secondary" id="beta-btn" href="https://klmusic.go.altare.global/download?channel=beta">下载测试版</a>
+      <a class="btn secondary" id="beta-btn" href="https://klmusic.go.altare.global/apk/KLMusic-3.0.55-beta.apk">下载测试版</a>
     </article>
     <article class="card">
       <div class="tag">崩溃应急</div><h2>KL急救箱</h2>
@@ -61,7 +61,7 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
     <h2>电脑版（Windows · x64）</h2>
     <div class="grid" style="margin-top:0">
       <article class="card"><div class="tag">正式版</div><h2>电脑正式版</h2><div class="ver">公测中</div><div class="meta">目前公测中，无正式版（x64）。</div><a class="btn secondary" aria-disabled="true" style="opacity:.55;pointer-events:none">暂无正式版下载</a></article>
-      <article class="card"><div class="tag">公测 · 测试版</div><h2>电脑测试版</h2><div class="ver" id="desktop-ver">获取中…</div><div class="meta" id="desktop-meta">版本实时拉取，不写死。</div><a class="btn" id="desktop-btn" href="#" download>直接下载电脑测试版（x64）</a><div class="meta" id="winlator-meta" style="margin-top:14px;min-height:0">Winlator 专用版获取中…</div><a class="btn secondary" id="winlator-btn" href="#" download>下载 Winlator 专用版（x64）</a></article>
+      <article class="card"><div class="tag">公测 · 测试版</div><h2>电脑测试版</h2><div class="ver" id="desktop-ver">获取中…</div><div class="meta" id="desktop-meta">版本实时拉取，不写死。</div><a class="btn" id="desktop-btn" href="https://klmusic.go.altare.global/apk/KLMusic-Desktop-1.0.10.zip">直接下载电脑测试版（x64）</a><div class="meta" id="winlator-meta" style="margin-top:14px;min-height:0">Winlator 专用版获取中…</div><a class="btn secondary" id="winlator-btn" href="https://klmusic.go.altare.global/apk/KLMusic-Winlator-1.0.10.zip">下载 Winlator 专用版（x64）</a></article>
     </div>
   </section>
 
@@ -78,243 +78,95 @@ h1{margin:0;font-size:44px;letter-spacing:.5px}.sub{color:#a9bad6;margin:12px 0 
     <p class="small">KL Music 下载官网 · 版本信息由服务器实时下发</p>
   </footer>
 </main>
+
 <script>
-// 版本不写死：依次拉备用服务器、主服务器的公开版本接口，任一成功即动态渲染。
-const ENDPOINTS=[
-  "./versions.json",
-  "https://klmusic.go.altare.global/api/public/versions",
-  "https://4cv4fnuc28.apps.bot-hosting.cloud/api/public/versions",
-  "https://klmusic.up.railway.app/api/public/versions",
-  "https://chinakl-node.fadehost.app/api/public/versions",
-  "https://no85z549-express-chinakl-node.apps-5.websson.cloud/api/public/versions",
-  "https://3000-agrizlrkx3roqjg6zrdeqgpvem.instabox.tech/api/public/versions"
+/* 版本渲染独立 ES5 脚本：兼容 360 双核/旧 Chromium。
+   先渲染内嵌的最近版本快照保证必显，再用 XHR 拉同源 versions.json
+   与各镜像接口实时覆盖；全部失败也保留快照，绝不显示暂无。 */
+window.__KL_FALLBACK__=/*KL_FALLBACK_START*/{"ok":true,"source":"github-pages-static","versions":{"stable":{"channel":"stable","versionName":"3.0.10","versionCode":300010,"size":4865271,"sha256":"ab3010d265af31741cdb0a5f3881fc8bb0ae83a24ac9cbfafb08b95ff778b98f","notes":"KL音乐 3.0.10 正式版更新\n\n这是自 2.9.53 以来的一次大版本正式更新，汇总了测试通道验证过的功能：\n\n- 更新预下载：收到更新通知后立即后台下载更新包（所有网络环境），弹窗弹出时通常已下完校验好；点击更新先显示「启动加速引擎中」2 秒，再读实时进度，已下完直接校验安装。取消或关闭弹窗后该版本不再自动预下载，手动检查或有新版本时恢复。\n- 下载提速：更新包差分下载、多线程分段、断点续传、冗余线程接管失败分段，下完哈希校验对上才安装；下载头尾慢、进度空白等问题已优化，≤5% 显示启动加速引擎中，之后显示百分比。\n- 后台检查更新：切后台也能收到更新，回前台约 1 秒弹出；公告与更新除搜索页、歌词页外自动弹出，不再等重启。\n- 歌词大幅改进：多音源投票选共识歌词、每首歌偏移单独记忆（分段条 ±1 秒、0.1 秒一档）、字号默认大并新增特大、行距随字号、上下渐隐范围加大、长句折行不超屏、加载中显示歌词行。歌词匹配放宽：无 DJ/Remix/伤感版等变体词就放行，变体仍严拦，不串歌；播放仍只放完整版原唱。\n- 歌单内歌曲修复：影视插曲等带后缀歌名可正确匹配播放与歌词，Live/演唱会/DJ/翻唱不冒充原唱。\n- 横屏与平板：动态分辨率旋转实时跟随，推荐歌单 5 列，悬浮播放条与底栏同排整体居中，播放胶囊固定长度、长歌名平滑滚动双边渐隐，歌词页按钮间隔与进度条按比例优化。竖屏不变。\n- 主界面标题改为 KL Music，下方温暖小字轮换；搜索、推荐歌单间距优化。\n- 头像圆形裁切（拖动缩放），换头像 2 分钟冷却；绑定邮箱改版为 COUI A版样式，密码掩码与键盘适配。\n- OPPO 流体云收藏按钮接入；随机播放按钮直接切换，三点菜单改为歌词设置。\n- 崩溃保护：崩溃不退桌面进应急后台，10 分钟崩两次下次先弹应急，崩溃日志写到 Download/KL音乐崩溃日志，可一键装 KL急救箱。\n- 公告页标题单行、按钮固定贴底，联系作者跳 QQ 名片。\n- 底层彻查 39 项隐患修复，三项静态审计全过。","url":"/apk/KLMusic-3.0.10.apk","publishedAt":1797565465},"beta":{"channel":"beta","versionName":"3.0.55","versionCode":300055,"size":5115127,"sha256":"18b6587fe1aced995ca252fa1c0a5a136617adb2614d234d42c9ffb741517372","notes":"3.0.55 测试版更新说明\n\n\n\n- 修复更新下载前台服务崩溃（ForegroundServiceDidNotStartInTime）：服务一创建就立即进入前台，取消下载/异常路径也先进入前台再停止，不再被系统判定超时杀进程。","url":"/apk/KLMusic-3.0.55-beta.apk","publishedAt":1797679664},"rescue":{"channel":"rescue","versionName":"2.5.3-rescue","versionCode":21900,"size":4664422,"sha256":"2a5c0a0e14075612f5348f4d1c80643211e23dad75b2e057f2e672e5fc143275","notes":"急救包重打 code21900。","url":"/apk/rescue.apk","publishedAt":1797418702},"desktop":{"channel":"desktop","versionName":"1.0.10","size":131967165,"sha256":"1e3b2bfb6154b3ff96e782bcfcd2e4f8694cf11434832f7bb76f039026a8a61d","url":"/apk/KLMusic-Desktop-1.0.10.zip","publishedAt":1797773646},"winlator":{"channel":"winlator","versionName":"1.0.10","size":134917267,"sha256":"eca2203efd340bd4f395d81636ef5670f6d5af2b92a286fe70228dfeb667cf1c","url":"/apk/KLMusic-Winlator-1.0.10.zip","publishedAt":1797773724},"rescueApp":{"channel":"rescueApp","versionName":"1.2","size":16883,"sha256":"6e748d42ee616d1a2ae256adbf9348aa2970a1228f16b83a94b71677b8216aee","url":"/apk/rescue-app.apk","publishedAt":1797419859}}}/*KL_FALLBACK_END*/;
+(function(){
+var MAIN="https://klmusic.go.altare.global";
+function $(id){return document.getElementById(id)}
+function pad(n){return (n<10?"0":"")+n}
+function fmtSize(n){if(!n)return "";return n>=1048576?(n/1048576).toFixed(2)+" MB":Math.round(n/1024)+" KB"}
+function fmtDate(s){if(!s)return "";var d=new Date(s*1000);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function absUrl(u){if(!u)return "";return u.indexOf("http")===0?u:MAIN+u}
+function metaText(d){var a=[],s=fmtSize(d.size),t=fmtDate(d.publishedAt);if(s)a.push(s);if(t)a.push(t);if(d.sha256)a.push("SHA-256 "+d.sha256.slice(0,12)+"\u2026");return a.join(" \u00b7 ")}
+function bindBtn(btn,data){
+  if(!btn||!data||!data.url)return;
+  btn.href=absUrl(data.url);
+  btn.removeAttribute("download");
+  btn.onclick=null; /* 直链下载：由浏览器下载器接管多线程/断点续传 */
+}
+function renderChannel(ch,data){
+  if(!data)return;
+  var ver=$(ch+"-ver"),meta=$(ch+"-meta"),btn=$(ch+"-btn");
+  if(ver)ver.textContent=data.versionName?("v"+data.versionName):"\u6700\u65b0\u7248";
+  if(meta)meta.textContent=metaText(data)||"\u70b9\u51fb\u4e0b\u8f7d\u6700\u65b0\u7248";
+  bindBtn(btn,data);
+}
+function renderAll(j,statusText){
+  if(!j||!j.versions)return false;
+  var v=j.versions,chs=["stable","beta","rescueApp","desktop","winlator"],i;
+  for(i=0;i<chs.length;i++){try{renderChannel(chs[i],v[chs[i]])}catch(e){}}
+  var d=v.desktop,w=v.winlator,db=$("desktop-btn"),wb=$("winlator-btn"),dm=$("desktop-meta"),wm=$("winlator-meta");
+  if(d&&db)db.textContent="\u76f4\u63a5\u4e0b\u8f7d\u7535\u8111\u6d4b\u8bd5\u7248 v"+d.versionName+"\uff08x64 \u00b7 "+fmtSize(d.size)+"\uff09";
+  if(d&&dm)dm.innerHTML=metaText(d)+"<br>Windows 10 x64\uff0864\u4f4d\uff09\u514d\u5b89\u88c5\u538b\u7f29\u5305\uff0c\u89e3\u538b\u540e\u8fd0\u884c KLMusic.exe \u00b7 \u76f4\u63a5\u70b9\u51fb\u4e0b\u8f7d\uff0c\u652f\u6301\u65ad\u70b9\u7eed\u4f20\u3002\u672a\u505a\u4ee3\u7801\u7b7e\u540d\uff0cWindows \u82e5\u63d0\u793a\u300c\u672a\u77e5\u53d1\u5e03\u8005\u300d\uff0c\u70b9\u300c\u66f4\u591a\u4fe1\u606f \u2192 \u4ecd\u8981\u8fd0\u884c\u300d\u3002";
+  if(w&&wb)wb.textContent="\u4e0b\u8f7d Winlator \u4e13\u7528\u7248 v"+w.versionName+"\uff08x64 \u00b7 "+fmtSize(w.size)+"\uff09";
+  if(w&&wm)wm.textContent="Winlator \u4e13\u7528\u7248 v"+w.versionName+" \u00b7 "+metaText(w);
+  var notes=(v.stable&&v.stable.notes)||(v.beta&&v.beta.notes)||"",np=$("notes");
+  if(notes&&np)np.textContent=notes;
+  var st=$("status");if(st&&statusText)st.textContent=statusText;
+  return true;
+}
+window.__klRenderVersions=renderAll;
+/* 1) 立即渲染快照，必显 */
+renderAll(window.__KL_FALLBACK__,"\u5df2\u663e\u793a\u7248\u672c\u4fe1\u606f \u00b7 \u6b63\u5728\u5b9e\u65f6\u66f4\u65b0\u2026");
+/* 2) XHR 并行竞速实时覆盖（不用 fetch/AbortController/Promise，360 兼容核也能跑） */
+var base=location.pathname.replace(/index\.html$/,"");
+if(base.charAt(base.length-1)!=="/")base+="/";
+var stamp="?t="+new Date().getTime();
+var endpoints=[
+  [base+"versions.json"+stamp,"\u5b98\u7f51\u540c\u6e90"],
+  [MAIN+"/api/public/versions"+stamp,"\u4e3b\u670d"],
+  ["https://4cv4fnuc28.apps.bot-hosting.cloud/api/public/versions"+stamp,"Bot"],
+  ["https://klmusic.up.railway.app/api/public/versions"+stamp,"Railway"],
+  ["https://chinakl-node.fadehost.app/api/public/versions"+stamp,"Fade"],
+  ["https://no85z549-express-chinakl-node.apps-5.websson.cloud/api/public/versions"+stamp,"Uppcoder"],
+  ["https://3000-agrizlrkx3roqjg6zrdeqgpvem.instabox.tech/api/public/versions"+stamp,"InstaBox"]
 ];
-const MAIN="https://klmusic.go.altare.global";
-const MIRRORS=[["Bot","https://4cv4fnuc28.apps.bot-hosting.cloud"],["Railway","https://klmusic.up.railway.app"],["Fade","https://chinakl-node.fadehost.app"],["Uppcoder","https://no85z549-express-chinakl-node.apps-5.websson.cloud"],["InstaBox","https://3000-agrizlrkx3roqjg6zrdeqgpvem.instabox.tech"]];
-function timeoutSignal(ms){const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
-function fmtSize(n){if(!n)return"";return n>=1048576?(n/1048576).toFixed(2)+" MB":Math.round(n/1024)+" KB"}
-function fmtDate(s){if(!s)return"";const d=new Date(s*1000);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function absUrl(u){if(!u)return"";return u.startsWith("http")?u:MAIN+u}
-function render(ch,data){
-  if(!data){const v=document.getElementById(ch+"-ver");if(v)v.textContent="暂无";return;}
-  const ver=document.getElementById(ch+"-ver"),meta=document.getElementById(ch+"-meta"),btn=document.getElementById(ch+"-btn");
-  ver.textContent=data.versionName?("v"+data.versionName):"最新版";
-  meta.textContent=[fmtSize(data.size),fmtDate(data.publishedAt),data.sha256?("SHA-256 "+data.sha256.slice(0,12)+"…"):""].filter(Boolean).join(" · ")||"点击下载最新版";
-  if(data.url){btn.href=absUrl(data.url);btn.onclick=e=>{e.preventDefault();multiDownload(data,btn)}}
+var done=false,left=endpoints.length;
+function failOne(){
+  if(done)return;
+  if(--left<=0){var st=$("status");if(st)st.textContent="\u5df2\u663e\u793a\u6700\u8fd1\u7248\u672c\u4fe1\u606f \u00b7 \u5b9e\u65f6\u63a5\u53e3\u6682\u65f6\u62c9\u4e0d\u5230\uff0c\u4e0b\u8f7d\u6309\u94ae\u6307\u5411\u6700\u65b0\u7248"}
 }
-
-
-// 文件大小下限 sanity check：电脑包正常上百 MB，22 字节之类的一律是错误页
-function minSizeFor(fn){
-  if(/Desktop|Winlator/.test(fn))return 10*1048576;
-  if(/\.apk$/i.test(fn))return 10240;
-  return 1024;
-}
-function rangeTotal(h){const m=/\/(\d+)\s*$/.exec(h||"");return m?+m[1]:0}
-function checkMagic(first,fn){
-  if(/\.(zip|apk)$/i.test(fn)){
-    if(!first||first.length<2||first[0]!==0x50||first[1]!==0x4B)throw new Error("文件头不是 ZIP/APK，线路返回了错误内容");
-  }
-}
-function saveBlob(parts,fn){
-  const blob=new Blob(parts,{type:"application/octet-stream"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download=fn;document.body.appendChild(a);a.click();a.remove();
-  return blob;
-}
-// 大小未知（版本接口拉不到、走 latest 别名兜底）时绝不走多线程：
-// 先逐线 HEAD 探活，只认 200 且大小达下限的线路（404 错误页的
-// Content-Length 曾被误当文件大小，下出 22 字节空包还报完成）；
-// 多线大小须一致才下，单连接下完校验字节数+文件头才保存，
-// 对不上直接报错，绝不假完成。
-async function singleDownloadUnknown(fn,btn,orig){
-  btn.textContent="正在确认文件大小…";
-  const cand=[["主服",MAIN]].concat(MIRRORS);
-  const probes=await Promise.all(cand.map(async c=>{
-    try{
-      const r=await fetch(c[1]+"/apk/"+fn,{method:"HEAD",cache:"no-store",signal:timeoutSignal(4000)});
-      const len=+r.headers.get("content-length")||0;
-      if(r.ok&&len>=minSizeFor(fn))return{label:c[0],base:c[1],size:len};
-    }catch(e){}
-    return null;
-  })).then(a=>a.filter(Boolean));
-  if(!probes.length)throw new Error("各线路都没有这个文件，请稍后刷新重试");
-  const counts={};probes.forEach(x=>counts[x.size]=(counts[x.size]||0)+1);
-  const sizes=Object.keys(counts).map(Number).sort((a,b)=>counts[b]-counts[a]);
-  if(sizes.length>1&&counts[sizes[0]]===counts[sizes[1]])throw new Error("各线路文件大小不一致，请稍后刷新重试");
-  const size=sizes[0], lines=probes.filter(x=>x.size===size);
-  let lastErr=null;
-  for(let li=0;li<Math.min(lines.length,2);li++){
-    const line=lines[li];
-    try{
-      btn.textContent="单线路下载中（已确认 "+fmtSize(size)+" · "+line.label+"）…";
-      const r=await fetch(line.base+"/apk/"+fn,{cache:"no-store"});
-      if(!r.ok)throw new Error(line.label+" 返回 "+r.status);
-      const parts=[];let got=0;const t0=Date.now();
-      if(r.body&&r.body.getReader){
-        const reader=r.body.getReader();
-        for(;;){
-          const step=await reader.read();
-          if(step.done)break;
-          parts.push(step.value);got+=step.value.byteLength;
-          if(got>size)throw new Error("下载字节数超过确认大小");
-          const mbps=(got/1048576/Math.max(0.1,(Date.now()-t0)/1000)).toFixed(1);
-          btn.textContent="单线路下载中 "+Math.round(got/size*100)+"% · "+mbps+" MB/s（"+line.label+"）";
-        }
-      }else{
-        const buf=new Uint8Array(await r.arrayBuffer());
-        parts.push(buf);got=buf.byteLength;
-      }
-      if(got!==size)throw new Error("下载不完整（"+got+"/"+size+" 字节）");
-      checkMagic(parts[0],fn);
-      const blob=saveBlob(parts,fn);
-      if(blob.size!==size)throw new Error("保存文件大小校验不一致");
-      btn.textContent="下载完成 ✓（已校验 "+fmtSize(size)+"）"+orig;
-      return;
-    }catch(e){lastErr=e}
-  }
-  throw lastErr||new Error("下载失败");
-}
-
-// 本机多线程分片下载：4 并发跨镜像拉 Range 分片，单镜像同时只占 1 个
-// worker、主服最多 1 个，保护服务器；分片失败自动换线路重试。
-async function multiDownload(data, btn){
-  const fn=data.url.split("/").pop(); const size=data.size||0;
-  const orig=btn.textContent; btn.style.pointerEvents="none";
-  if(!size){
-    // 大小未知不走多线程，单连接确认大小、校验后才保存
-    try{await singleDownloadUnknown(fn,btn,orig)}
-    catch(e){btn.textContent="下载失败（"+e.message+"），再点一次重试"}
-    finally{btn.style.pointerEvents=""}
-    return;
-  }
-  if(size<minSizeFor(fn)){btn.textContent="下载失败（版本大小异常 "+size+" 字节），请刷新重试";btn.style.pointerEvents="";return}
-  // 自动选线：点击后逐线后台 fetch 目标文件前 1MB 分片测速（fetch 读入
-  // 内存，不触发浏览器下载器），同时拉 /load 看 CPU/内存负载；速度快、
-  // 负载不高的排前面。逐线测避免并行抢带宽测不准；单线最多测 3.5 秒，
-  // 慢线超时截断按已收字节估速，不等它下完 1MB。
-  const cand=[["主服",MAIN],...MIRRORS.map(m=>[m[0].replace(/^线路\d+·/,""),m[1]])];
-  const TEST=1048576, scored=[];
-  for(let ci=0;ci<cand.length;ci++){
-    const [label,base]=cand[ci];
-    btn.textContent="自动测速选线路 "+(ci+1)+"/"+cand.length+"…";
-    let cpu=null,rssRatio=null;
-    try{
-      const lr=await fetch(base+"/load",{cache:"no-store",signal:timeoutSignal(2500)});
-      if(lr.ok){const lj=await lr.json();
-        if(typeof lj.cpuPercent==="number")cpu=lj.cpuPercent;
-        const lim=lj.watchdog&&lj.watchdog.rssLimitMB;
-        if(lj.rssMB&&lim)rssRatio=lj.rssMB/lim;}
-    }catch(e){/* 主服无 /load 或守卫拦截：负载未知，按中性处理 */}
-    if(cpu!==null&&cpu>=95)continue; // 负载爆了直接跳过，别再压它
-    let got=0; const t1=performance.now();
-    try{
-      const ctl=new AbortController();
-      const timer=setTimeout(()=>ctl.abort(),3500);
-      const r=await fetch(base+"/apk/"+fn,{headers:{Range:"bytes=0-"+(TEST-1)},signal:ctl.signal,cache:"no-store"});
-      if(r.status!==206||!r.body||rangeTotal(r.headers.get("content-range"))!==size){clearTimeout(timer);continue}
-      const reader=r.body.getReader();
-      while(got<TEST){
-        const {done,value}=await reader.read();
-        if(done)break;
-        got+=value.byteLength;
-      }
-      clearTimeout(timer);
-      try{await reader.cancel()}catch(e){}
-    }catch(e){/* 超时截断：got>0 时仍可估速 */}
-    const sec=(performance.now()-t1)/1000;
-    if(got<65536||sec<=0)continue; // 几乎没数据：线路不可用
-    const mbps=got/1048576/sec;
-    // 打分：速度为主，CPU/内存负载高按比例扣分（未知负载不扣）
-    let score=mbps;
-    if(cpu!==null)score*=Math.max(0.15,1-cpu/130);
-    if(rssRatio!==null&&rssRatio>0.7)score*=Math.max(0.3,1-(rssRatio-0.7));
-    scored.push({label,base,mbps,cpu,score});
-  }
-  scored.sort((a,b)=>b.score-a.score);
-  const bases=scored.slice(0,3).map(x=>x.base); // 只用最快3线，慢线不拖队
-  if(!bases.length){btn.textContent="线路都拉不到，稍后再点重试";btn.style.pointerEvents="";return}
-  const best=scored[0];
-  btn.textContent="已选 "+best.label+"（测速 "+best.mbps.toFixed(1)+" MB/s"+(best.cpu!==null?" · CPU "+Math.round(best.cpu)+"%":"")+"），开始下载…";
-  // 单连接被限速时靠并发叠加：12 worker、512KB小片（旧4并发2MB大片，
-  // 一片慢全队等）；每线路最多4并发保护服务器。
-  const CHUNK=1024*1024, n=Math.ceil(size/CHUNK);
-  const parts=new Array(n); let next=0, done=0, got=0; const t0=Date.now();
-  const inflight=new Map(bases.map(b=>[b,0]));
-  const capOf=new Map(bases.map(b=>[b,4])); // 与服务器单IP并发上限4对齐，避免429重试拖速
-  async function fetchChunk(i){
-    const start=i*CHUNK, end=Math.min(size-1,start+CHUNK-1);
-    let lastErr;
-    for(let a=0;a<6;a++){
-      const base=bases.slice().sort((x,y)=>(inflight.get(x)/capOf.get(x))-(inflight.get(y)/capOf.get(y)))[0];
-      if(inflight.get(base)>=capOf.get(base)){await new Promise(r=>setTimeout(r,80));continue}
-      inflight.set(base,inflight.get(base)+1);
+for(var i=0;i<endpoints.length;i++)(function(url,label){
+  var xhr;
+  try{xhr=new XMLHttpRequest()}catch(e){failOne();return}
+  try{
+    xhr.open("GET",url,true);
+    try{xhr.timeout=5000}catch(e){}
+    xhr.onreadystatechange=function(){
+      if(xhr.readyState!==4)return;
+      if(done)return;
       try{
-        const r=await fetch(base+"/apk/"+fn,{headers:{Range:"bytes="+start+"-"+end}});
-        if(r.status!==206) throw new Error("status "+r.status);
-        const cr=r.headers.get("content-range");
-        if(cr&&cr.replace(/\s/g,"")!=="bytes"+start+"-"+end+"/"+size) throw new Error("content-range 不一致 "+cr);
-        const buf=await r.arrayBuffer();
-        if(buf.byteLength!==end-start+1) throw new Error("short chunk");
-        return buf;
-      }catch(e){lastErr=e;await new Promise(r=>setTimeout(r,300*(a+1)))}
-      finally{inflight.set(base,inflight.get(base)-1)}
-    }
-    throw lastErr||new Error("chunk fail");
-  }
-  async function worker(){
-    while(next<n){
-      const i=next++;
-      parts[i]=await fetchChunk(i);
-      done++; got+=parts[i].byteLength;
-      const pct=Math.round(got/size*100);
-      const mbps=(got/1048576/((Date.now()-t0)/1000)).toFixed(1);
-      btn.textContent="多线程下载中 "+pct+"% · "+mbps+" MB/s（12并发·"+bases.length+"线路）";
-    }
-  }
-  try{
-    await Promise.all(Array.from({length:12},worker));
-    if(done!==n||got!==size) throw new Error("下载不完整（"+got+"/"+size+" 字节）");
-    checkMagic(new Uint8Array(parts[0]),fn);
-    const blob=new Blob(parts,{type:"application/octet-stream"});
-    if(blob.size!==size) throw new Error("文件大小校验不一致（"+blob.size+"/"+size+" 字节）");
-    if(data.sha256&&crypto.subtle){
-      btn.textContent="校验 SHA-256…";
-      const h=await crypto.subtle.digest("SHA-256",await blob.arrayBuffer());
-      const hex=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");
-      if(hex!==data.sha256) throw new Error("SHA-256 校验不一致，请换线路重下");
-    }
-    saveBlob(parts,fn);
-    btn.textContent="下载完成 ✓（已校验 "+fmtSize(size)+"）"+orig;
-  }catch(e){
-    btn.textContent="下载失败（"+e.message+"），再点一次自动换线重试";
-  }finally{btn.style.pointerEvents=""}
-}
-
-async function load(){
-  // 全部接口并行竞速+4秒超时：国内某域名被墙/慢不再串行干等几十秒显示暂无
-  const tries=ENDPOINTS.map(url=>fetch(url,{cache:"no-store",signal:timeoutSignal(4000)})
-    .then(async r=>{if(!r.ok)throw 0;const j=await r.json();if(!j.ok||!j.versions||!j.versions.desktop)throw 0;return{url,j}}));
-  try{
-    const {url,j}=await new Promise((resolve,reject)=>{let left=tries.length;if(!left)reject(new Error("no endpoint"));tries.forEach(t=>t.then(resolve,()=>{if(--left===0)reject(new Error("all endpoints failed"))}))});
-      ["stable","beta","rescueApp","desktop","winlator"].forEach(ch=>render(ch,j.versions[ch]));const d=j.versions.desktop,w=j.versions.winlator;if(d)document.getElementById("desktop-btn").textContent="直接下载电脑测试版 v"+d.versionName+"（x64 · "+fmtSize(d.size)+"）";if(w){document.getElementById("winlator-btn").textContent="下载 Winlator 专用版 v"+w.versionName+"（x64 · "+fmtSize(w.size)+"）";document.getElementById("winlator-meta").textContent="Winlator 专用版 v"+w.versionName+" · "+[fmtSize(w.size),fmtDate(w.publishedAt),w.sha256?("SHA-256 "+w.sha256.slice(0,12)+"…"):""].filter(Boolean).join(" · ")}if(d)document.getElementById("desktop-meta").innerHTML=[fmtSize(d.size),fmtDate(d.publishedAt),d.sha256?("SHA-256 "+d.sha256.slice(0,12)+"…"):""].filter(Boolean).join(" · ")+"<br>Windows 10 x64（64位）免安装压缩包，解压后运行 KLMusic.exe · 直接点击下载，支持断点续传。未做代码签名，Windows 若提示「未知发布者」，点「更多信息 → 仍要运行」。";
-      const notes=(j.versions.stable&&j.versions.stable.notes)||(j.versions.beta&&j.versions.beta.notes)||"";
-      if(notes)document.getElementById("notes").textContent=notes;
-      let src=j.source||"";if(!src){try{src=new URL(url,location.href).hostname}catch(e){src="官网同源"}}
-      document.getElementById("status").textContent="已实时更新 · 来源："+src;
-      return;
-  }catch(e){}
-  document.getElementById("status").textContent="版本接口暂时拉不到，下载按钮指向服务器最新版";
-  document.getElementById("notes").textContent="暂时拉不到更新说明，请稍后刷新。下载按钮会自动下载服务器当前最新版。";
-  ["stable","beta","rescueApp"].forEach(ch=>{document.getElementById(ch+"-ver").textContent="暂无";document.getElementById(ch+"-meta").textContent="暂时拉不到版本信息，请稍后刷新。"}); 
-  // 电脑版兜底：latest 别名真镜像多线下载，不再显示暂无点不动
-  render("desktop",{versionName:"最新",url:"/apk/KLMusic-Desktop-latest.zip"});
-  document.getElementById("desktop-btn").textContent="直接下载电脑测试版最新版（x64）";
-  const wb=document.getElementById("winlator-btn");
-  wb.onclick=e=>{e.preventDefault();multiDownload({url:"/apk/KLMusic-Winlator-latest.zip"},wb)};
-  document.getElementById("winlator-meta").textContent="Winlator 专用版最新版";
-}
-load();
+        if(xhr.status>=200&&xhr.status<300){
+          var j=JSON.parse(xhr.responseText);
+          if(j&&j.ok&&j.versions&&j.versions.desktop){
+            done=true;
+            renderAll(j,"\u5df2\u5b9e\u65f6\u66f4\u65b0 \u00b7 \u6765\u6e90\uff1a"+label);
+            return;
+          }
+        }
+      }catch(e){}
+      failOne();
+    };
+    xhr.onerror=failOne;
+    xhr.ontimeout=failOne;
+    xhr.send();
+  }catch(e){failOne()}
+})(endpoints[i][0],endpoints[i][1]);
+})();
 </script>
 </body>
 </html>
