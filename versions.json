@@ -34,11 +34,11 @@
   },
   "desktop": {
    "channel": "desktop",
-   "versionName": "1.0.19",
-   "size": 85281555,
-   "sha256": "fc3148f0b01da9f6f31248983813423c7fe563c1b4731de6ba75e8c7c863b599",
-   "url": "/apk/KLMusic-Desktop-1.0.19.zip",
-   "publishedAt": 1797782762
+   "versionName": "1.0.20",
+   "size": 85035059,
+   "sha256": "ec1d09924e44f1ae89971535eefd176c86672a5953da84ab395d6f4ab03d3efc",
+   "url": "/apk/KLMusic-Desktop-1.0.20.zip",
+   "publishedAt": 1797783737
   },
   "winlator": {
    "channel": "winlator",
