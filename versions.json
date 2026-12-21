@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.70",
-   "versionCode": 300070,
+   "versionName": "3.0.72",
+   "versionCode": 300072,
    "size": 5176567,
-   "sha256": "4a0830ba56ef23c007bac6b96c34573abf794d9df4040c60f8b52d678891f2e0",
-   "notes": "混响大幅加强：借鉴JamesDSP/Freeverb的8梳状+4全通结构自写实现，反馈与湿声量加大，预设智能35/沉浸75/保真0。第三方出处：JamesDSP(GPL)/Freeverb、Equalizer、DSRE-Mobile(MIT)、MyPlayer_Android(MIT)、audiophile-music-player(MIT)。",
-   "url": "/apk/KLMusic-3.0.70-beta.apk",
-   "publishedAt": 1797826400
+   "sha256": "465c2c1300111355a08aeaf00581a33cabd7c4234f9e8b9afad647adea711dbf",
+   "notes": "音质彻查优化：激励器改6kHz高通谐波（失真大降）、声场拓宽收至1.35倍保人声、混响湿声收敛、双低架增益封顶、预设重调智能/沉浸、-1dB余量+TPDF抖动、解码强制PCM16。",
+   "url": "/apk/KLMusic-3.0.72-beta.apk",
+   "publishedAt": 1797826780
   },
   "rescue": {
    "channel": "rescue",
