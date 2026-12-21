@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.75",
-   "versionCode": 300075,
+   "versionName": "3.0.76",
+   "versionCode": 300076,
    "size": 5184759,
-   "sha256": "1a291be875128a7389c057a589b8cdbab24c2e2b2c43c7339f513e2b06fe2375",
-   "notes": "音质增强与均衡器二选一互斥；修复均衡器失效（拖动被滚动拦截、增益太小、调节不刷新）；DSP升级：多频段动态压缩、4倍过采样谐波激励、心理声学低音、瞬态塑形、交叉馈送声场。",
-   "url": "/apk/KLMusic-3.0.75-beta.apk",
-   "publishedAt": 1797827385
+   "sha256": "3b893338cdce6837aedebe197e635ed3e636142a837e887f9599dcf9527172d5",
+   "notes": "修复音质增强与均衡器互斥UI：开音质增强时均衡器十段与恢复默认隐藏不可调，预设与增强滑杆只在增强开时显示；开均衡器时增强预设与滑杆隐藏。两边调节回调加守卫，误触不生效。",
+   "url": "/apk/KLMusic-3.0.76-beta.apk",
+   "publishedAt": 1797827599
   },
   "rescue": {
    "channel": "rescue",
