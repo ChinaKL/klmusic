@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.79",
-   "versionCode": 300079,
-   "size": 5311735,
-   "sha256": "f071de24a801a2a518c154f5fae38cdca079875622cc937bef352c52fe881ef8",
-   "notes": "3.0.79 测试版\n- 设置页「逐字模型」改名「模型管理」，含逐字模型与音质模型\n- 搜索排序专辑权重：试音碟/合辑降权，原唱专辑优先",
-   "url": "/apk/KLMusic-3.0.79-beta.apk",
-   "publishedAt": 1797828179
+   "versionName": "3.0.81",
+   "versionCode": 300081,
+   "size": 5315831,
+   "sha256": "ce6625e9e949757da84715b9a78be4c7cc15df263f30eeb495c14b13d51b3920",
+   "notes": "音质提升模型（极限性能）：本地神经补频 NovaSR(Apache-2.0)+ONNX Runtime(MIT)，首次开启下载约6.6MB模型包，SHA校验，本地推理只补7.5kHz以上高频、增益自适应，所有歌曲/采样率/单双声道适用，太慢自动切单声道高频，失败降级原DSP并显示状态。音质页简化：只留均衡器强度/虚拟环绕/混响滑杆。出处：NovaSR、ONNX Runtime、JamesDSP/Freeverb、Equalizer、DSRE-Mobile、MyPlayer_Android、audiophile-music-player。",
+   "url": "/apk/KLMusic-3.0.81-beta.apk",
+   "publishedAt": 1797828406
   },
   "rescue": {
    "channel": "rescue",
