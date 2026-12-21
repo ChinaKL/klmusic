@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.73",
-   "versionCode": 300073,
-   "size": 5180663,
-   "sha256": "fbc110aaa270809498bca06e0024b5132cf737170c9320953dd473bd65d47724",
-   "notes": "修复歌词页Pro徽标看不到（挂错窗口）；新增锁屏/桌面/蓝牙歌词推送：当前歌词行写入MediaSession元数据，锁屏、通知、蓝牙设备显示歌词。",
-   "url": "/apk/KLMusic-3.0.73-beta.apk",
-   "publishedAt": 1797827082
+   "versionName": "3.0.74",
+   "versionCode": 300074,
+   "size": 5184759,
+   "sha256": "491bd146a314d8155488f32753aa8ae5bb06a66943ced9e4a6a432575be3f7d7",
+   "notes": "新增汽水音乐源（洛雪LX qs接口）：搜索结果合并汽水歌曲，播放三源无完整版时汽水兜底，歌名歌手时长严格核对，试听片段拒绝。其他源不加。出处：dialen2/lx-music-source、xcqm12/qlm-music(MIT)。",
+   "url": "/apk/KLMusic-3.0.74-beta.apk",
+   "publishedAt": 1797827236
   },
   "rescue": {
    "channel": "rescue",
