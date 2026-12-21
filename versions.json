@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.76",
-   "versionCode": 300076,
-   "size": 5184759,
-   "sha256": "3b893338cdce6837aedebe197e635ed3e636142a837e887f9599dcf9527172d5",
-   "notes": "修复音质增强与均衡器互斥UI：开音质增强时均衡器十段与恢复默认隐藏不可调，预设与增强滑杆只在增强开时显示；开均衡器时增强预设与滑杆隐藏。两边调节回调加守卫，误触不生效。",
-   "url": "/apk/KLMusic-3.0.76-beta.apk",
-   "publishedAt": 1797827599
+   "versionName": "3.0.79",
+   "versionCode": 300079,
+   "size": 5311735,
+   "sha256": "f071de24a801a2a518c154f5fae38cdca079875622cc937bef352c52fe881ef8",
+   "notes": "3.0.79 测试版\n- 设置页「逐字模型」改名「模型管理」，含逐字模型与音质模型\n- 搜索排序专辑权重：试音碟/合辑降权，原唱专辑优先",
+   "url": "/apk/KLMusic-3.0.79-beta.apk",
+   "publishedAt": 1797828179
   },
   "rescue": {
    "channel": "rescue",
