@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.69",
-   "versionCode": 300069,
+   "versionName": "3.0.70",
+   "versionCode": 300070,
    "size": 5176567,
-   "sha256": "a44807fc5f8d296c49baaa45af5c7316eafae4d4611173fbfbcfd93ea7abc89b",
-   "notes": "音质优化：轻微软限幅防爆音不压音量，低频增益封顶+低频动态压缩优化爆音，环绕声场加强，新增混响滑杆（智能20/沉浸55/保真0），全链增益结构优化（滤波斜率/Q/激励/响度封顶）。",
-   "url": "/apk/KLMusic-3.0.69-beta.apk",
-   "publishedAt": 1797825753
+   "sha256": "4a0830ba56ef23c007bac6b96c34573abf794d9df4040c60f8b52d678891f2e0",
+   "notes": "混响大幅加强：借鉴JamesDSP/Freeverb的8梳状+4全通结构自写实现，反馈与湿声量加大，预设智能35/沉浸75/保真0。第三方出处：JamesDSP(GPL)/Freeverb、Equalizer、DSRE-Mobile(MIT)、MyPlayer_Android(MIT)、audiophile-music-player(MIT)。",
+   "url": "/apk/KLMusic-3.0.70-beta.apk",
+   "publishedAt": 1797826400
   },
   "rescue": {
    "channel": "rescue",
