@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.81",
-   "versionCode": 300081,
+   "versionName": "3.0.82",
+   "versionCode": 300082,
    "size": 5315831,
-   "sha256": "ce6625e9e949757da84715b9a78be4c7cc15df263f30eeb495c14b13d51b3920",
-   "notes": "音质提升模型（极限性能）：本地神经补频 NovaSR(Apache-2.0)+ONNX Runtime(MIT)，首次开启下载约6.6MB模型包，SHA校验，本地推理只补7.5kHz以上高频、增益自适应，所有歌曲/采样率/单双声道适用，太慢自动切单声道高频，失败降级原DSP并显示状态。音质页简化：只留均衡器强度/虚拟环绕/混响滑杆。出处：NovaSR、ONNX Runtime、JamesDSP/Freeverb、Equalizer、DSRE-Mobile、MyPlayer_Android、audiophile-music-player。",
-   "url": "/apk/KLMusic-3.0.81-beta.apk",
-   "publishedAt": 1797828406
+   "sha256": "71092bcd51fd0580ddb2c5a43af61b55a81e06ca44c5ba4e325c71f2c2e3c33e",
+   "notes": "设置页分组标题由歌词改为模型管理，组内列出全部模型：逐字模型（状态实时显示，点进下载/模式/八大语言选择）与音质提升模型（NovaSR状态显示，点进音质页开关调节）。",
+   "url": "/apk/KLMusic-3.0.82-beta.apk",
+   "publishedAt": 1797828560
   },
   "rescue": {
    "channel": "rescue",
