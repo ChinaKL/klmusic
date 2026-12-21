@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.68",
-   "versionCode": 300068,
-   "size": 5172471,
-   "sha256": "22c8b3e9c05e113af3365ad3434779d0bf87772a76d396bfce931503b765826d",
-   "notes": "音质增强改自写开源DSP实时处理（借DSRE/MyPlayer/audiophile思路）：解码后自写滤波/谐波高频激励/声场拓宽/响度增益，不用系统音效、无限制器；新增音效预设卡片智能/沉浸/保真/自定义，自定义10段竖向均衡器31Hz-16KHz±6dB可恢复默认，COUI样式。",
-   "url": "/apk/KLMusic-3.0.68-beta.apk",
-   "publishedAt": 1797824635
+   "versionName": "3.0.69",
+   "versionCode": 300069,
+   "size": 5176567,
+   "sha256": "a44807fc5f8d296c49baaa45af5c7316eafae4d4611173fbfbcfd93ea7abc89b",
+   "notes": "音质优化：轻微软限幅防爆音不压音量，低频增益封顶+低频动态压缩优化爆音，环绕声场加强，新增混响滑杆（智能20/沉浸55/保真0），全链增益结构优化（滤波斜率/Q/激励/响度封顶）。",
+   "url": "/apk/KLMusic-3.0.69-beta.apk",
+   "publishedAt": 1797825753
   },
   "rescue": {
    "channel": "rescue",
