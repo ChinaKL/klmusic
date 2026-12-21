@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.67",
-   "versionCode": 300067,
-   "size": 5164279,
-   "sha256": "8598e1efa50b4a8b94aee9514fd535b7d0c46af13cfec56b6e254ff3691cc23d",
-   "notes": "修复音质增强入口点不了；音质增强页升级COUI A版（原生COUI滑杆+凝光按钮+拖动动画）；新增歌词页Pro sound quality金色流光徽标，默认隐藏，在音质增强设置里开启后、增强开启时显示；修复设置页滚动文字重影重叠。",
-   "url": "/apk/KLMusic-3.0.67-beta.apk",
-   "publishedAt": 1797822671
+   "versionName": "3.0.68",
+   "versionCode": 300068,
+   "size": 5172471,
+   "sha256": "22c8b3e9c05e113af3365ad3434779d0bf87772a76d396bfce931503b765826d",
+   "notes": "音质增强改自写开源DSP实时处理（借DSRE/MyPlayer/audiophile思路）：解码后自写滤波/谐波高频激励/声场拓宽/响度增益，不用系统音效、无限制器；新增音效预设卡片智能/沉浸/保真/自定义，自定义10段竖向均衡器31Hz-16KHz±6dB可恢复默认，COUI样式。",
+   "url": "/apk/KLMusic-3.0.68-beta.apk",
+   "publishedAt": 1797824635
   },
   "rescue": {
    "channel": "rescue",
