@@ -150,3 +150,7 @@ KL音乐 Android 客户端前端源码（Kotlin + Jetpack Compose），版本基
 ## 许可证
 自定义授权（基于 MIT，附加二改明示条件），见 [LICENSE](android/LICENSE)。
 二改必须明示「基于 ChinaKL 的 KLMusic 二次开发」并附原仓库链接，详见上文「二改授权」与 LICENSE 全文。
+
+## 第三方出处
+
+本项目参考或使用第三方开源项目，完整出处、版权与许可证说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)（另见 [android/THIRD_PARTY_NOTICES.md](android/THIRD_PARTY_NOTICES.md)、[desktop/THIRD_PARTY_NOTICES.md](desktop/THIRD_PARTY_NOTICES.md)）。主要出处包括 JamesDSP、Freeverb、Equalizer、DSRE、MyPlayer、audiophile、COUI、sherpa 与 Avalonia 等，以 THIRD_PARTY_NOTICES.md 为准。
