@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.74",
-   "versionCode": 300074,
+   "versionName": "3.0.75",
+   "versionCode": 300075,
    "size": 5184759,
-   "sha256": "491bd146a314d8155488f32753aa8ae5bb06a66943ced9e4a6a432575be3f7d7",
-   "notes": "新增汽水音乐源（洛雪LX qs接口）：搜索结果合并汽水歌曲，播放三源无完整版时汽水兜底，歌名歌手时长严格核对，试听片段拒绝。其他源不加。出处：dialen2/lx-music-source、xcqm12/qlm-music(MIT)。",
-   "url": "/apk/KLMusic-3.0.74-beta.apk",
-   "publishedAt": 1797827236
+   "sha256": "1a291be875128a7389c057a589b8cdbab24c2e2b2c43c7339f513e2b06fe2375",
+   "notes": "音质增强与均衡器二选一互斥；修复均衡器失效（拖动被滚动拦截、增益太小、调节不刷新）；DSP升级：多频段动态压缩、4倍过采样谐波激励、心理声学低音、瞬态塑形、交叉馈送声场。",
+   "url": "/apk/KLMusic-3.0.75-beta.apk",
+   "publishedAt": 1797827385
   },
   "rescue": {
    "channel": "rescue",
