@@ -14,13 +14,13 @@
   },
   "beta": {
    "channel": "beta",
-   "versionName": "3.0.65",
-   "versionCode": 300065,
-   "size": 5160183,
-   "sha256": "6564751c3875af1fba238d380b1f51a73cc493445766f45f7c993944445510a5",
-   "notes": "音质增强一期：设置新增「音质增强」，均衡器/高频激励/低音增强/虚拟环绕/响度补偿可调，默认温和组合防削波，虚拟环绕与额外响度默认关。播放中实时生效，挂载失败自动降级原声。",
-   "url": "/apk/KLMusic-3.0.65-beta.apk",
-   "publishedAt": 1797821727
+   "versionName": "3.0.67",
+   "versionCode": 300067,
+   "size": 5164279,
+   "sha256": "8598e1efa50b4a8b94aee9514fd535b7d0c46af13cfec56b6e254ff3691cc23d",
+   "notes": "修复音质增强入口点不了；音质增强页升级COUI A版（原生COUI滑杆+凝光按钮+拖动动画）；新增歌词页Pro sound quality金色流光徽标，默认隐藏，在音质增强设置里开启后、增强开启时显示；修复设置页滚动文字重影重叠。",
+   "url": "/apk/KLMusic-3.0.67-beta.apk",
+   "publishedAt": 1797822671
   },
   "rescue": {
    "channel": "rescue",
